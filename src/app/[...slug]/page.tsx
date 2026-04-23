@@ -91,6 +91,78 @@ function getTitleAndDescription(type: SupportedType, index: number, entry: Metad
     };
 }
 
+export default async function DynamicRoute({
+    params,
+}: {
+    params: Promise<{ slug: string[] }>;
+}) {
+    const { slug } = await params;
+
+    const parsed = parseRouteSlug(slug);
+
+    if (!parsed.isValid || parsed.routeType == null || parsed.index == null) {
+        return <div>Invalid ID</div>;
+    }
+
+    const { routeType, index, rangeStr } = parsed;
+
+    const typeDataArray = (quranMetadata as Record<string, MetadataEntry[]>)[routeType];
+    if (!Array.isArray(typeDataArray)) {
+        return <div>Data for {routeType} not found</div>;
+    }
+
+    const typeData = typeDataArray[index];
+    if (!typeData) {
+        return <div>{routeType} {index} not found</div>;
+    }
+
+    let globalStart = typeData.ayahStart;
+    let globalEnd = typeData.ayahEnd;
+
+    if (rangeStr) {
+        const parts = rangeStr.split(":");
+        let rStart = parseInt(parts[0], 10) || 1;
+        let rEnd = parts.length > 1 ? parseInt(parts[1], 10) || rStart : rStart;
+
+        const maxRange = typeData.ayahEnd - typeData.ayahStart + 1;
+        rStart = Math.max(1, Math.min(maxRange, rStart));
+        rEnd = Math.max(rStart, Math.min(maxRange, rEnd));
+
+        // ensure start <= end
+        if (rStart > rEnd) {
+            const temp = rStart;
+            rStart = rEnd;
+            rEnd = temp;
+        }
+
+        globalStart = typeData.ayahStart + rStart - 1;
+        globalEnd = typeData.ayahStart + rEnd - 1;
+    }
+
+    // Determine Title
+    let displayTitle: ReactNode;
+    if (routeType === "surah") {
+        displayTitle = <>{typeData.nameTransliteration ?? "Surah"} <span className="font-uthmani"> ({typeData.nameArabic ?? ""})</span></>
+    } else {
+        const titleStr = routeType.charAt(0).toUpperCase() + routeType.slice(1);
+        displayTitle = `${titleStr} ${index}`;
+    }
+
+    const initialEnd = Math.min(globalStart + 9, globalEnd);
+    const initialAyahs = await getAyahs(globalStart, initialEnd);
+
+    return (
+        <InfiniteAyahList
+            globalStart={globalStart}
+            globalEnd={globalEnd}
+            displayTitle={displayTitle}
+            initialAyahs={initialAyahs}
+        />
+    );
+}
+
+
+
 export async function generateMetadata({
     params,
 }: {
@@ -186,74 +258,4 @@ export function generateStaticParams(): { slug: string[] }[] {
     }
 
     return params;
-}
-
-export default async function DynamicRoute({
-    params,
-}: {
-    params: Promise<{ slug: string[] }>;
-}) {
-    const { slug } = await params;
-
-    const parsed = parseRouteSlug(slug);
-
-    if (!parsed.isValid || parsed.routeType == null || parsed.index == null) {
-        return <div>Invalid ID</div>;
-    }
-
-    const { routeType, index, rangeStr } = parsed;
-
-    const typeDataArray = (quranMetadata as Record<string, MetadataEntry[]>)[routeType];
-    if (!Array.isArray(typeDataArray)) {
-        return <div>Data for {routeType} not found</div>;
-    }
-
-    const typeData = typeDataArray[index];
-    if (!typeData) {
-        return <div>{routeType} {index} not found</div>;
-    }
-
-    let globalStart = typeData.ayahStart;
-    let globalEnd = typeData.ayahEnd;
-
-    if (rangeStr) {
-        const parts = rangeStr.split(":");
-        let rStart = parseInt(parts[0], 10) || 1;
-        let rEnd = parts.length > 1 ? parseInt(parts[1], 10) || rStart : rStart;
-
-        const maxRange = typeData.ayahEnd - typeData.ayahStart + 1;
-        rStart = Math.max(1, Math.min(maxRange, rStart));
-        rEnd = Math.max(rStart, Math.min(maxRange, rEnd));
-
-        // ensure start <= end
-        if (rStart > rEnd) {
-            const temp = rStart;
-            rStart = rEnd;
-            rEnd = temp;
-        }
-
-        globalStart = typeData.ayahStart + rStart - 1;
-        globalEnd = typeData.ayahStart + rEnd - 1;
-    }
-
-    // Determine Title
-    let displayTitle: ReactNode;
-    if (routeType === "surah") {
-        displayTitle = <>{typeData.nameTransliteration ?? "Surah"} <span className="font-uthmani"> ({typeData.nameArabic ?? ""})</span></>
-    } else {
-        const titleStr = routeType.charAt(0).toUpperCase() + routeType.slice(1);
-        displayTitle = `${titleStr} ${index}`;
-    }
-
-    const initialEnd = Math.min(globalStart + 9, globalEnd);
-    const initialAyahs = await getAyahs(globalStart, initialEnd);
-
-    return (
-        <InfiniteAyahList
-            globalStart={globalStart}
-            globalEnd={globalEnd}
-            displayTitle={displayTitle}
-            initialAyahs={initialAyahs}
-        />
-    );
 }
