@@ -9,7 +9,7 @@ import { RightSidebar } from "./right-sidebar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { AnimatedThemeToggler } from "@/components/animated-theme-toggler";
+import { ToggleTheme } from "@/features/toggle-theme";
 import { SearchDialog } from "@/components/search-dialog";
 
 export function SiteHeader() {
@@ -47,7 +47,7 @@ export function SiteHeader() {
                         <span className="sr-only">Search</span>
                     </Button>
                     <SearchDialog open={searchOpen} setOpen={setSearchOpen} />
-                    <AnimatedThemeToggler />
+                    <ToggleTheme />
                     <Button className="hidden @3xl:flex rounded-full">
                         Support Us <Heart className="h-4 w-4 fill-current" />
                     </Button>

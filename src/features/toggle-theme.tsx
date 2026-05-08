@@ -6,17 +6,17 @@ import { useTheme } from "next-themes"
 
 import { cn } from "@/lib/utils"
 import { Moon, Sun } from "lucide-react"
-import { Button } from "./ui/button"
+import { Button } from "../components/ui/button"
 
-interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
+interface ToggleThemeProps extends React.ComponentPropsWithoutRef<"button"> {
 	duration?: number
 }
 
-export const AnimatedThemeToggler = ({
+export const ToggleTheme = ({
 	className,
 	duration = 400,
 	...props
-}: AnimatedThemeTogglerProps) => {
+}: ToggleThemeProps) => {
 	const { theme, setTheme } = useTheme()
 	const buttonRef = useRef<HTMLButtonElement>(null)
 	const mounted = useSyncExternalStore(
