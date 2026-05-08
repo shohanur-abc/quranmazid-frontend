@@ -3,44 +3,26 @@
 import React, { useEffect, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { BookOpen, Type, ChevronRight } from "lucide-react";
+import { BookOpen, Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useLocalStorage } from "@/hooks/use-local-storage";
+import { ArabicFontSizeSlider } from "@/features/slide-font-size.tsx";
+import { TranslationFontSizeSlider } from "@/features/slide-translation-font-size";
+import { SelectArabicFontFace } from "@/features/select-arabic-font-face";
+import { SelectTranslationLanguage } from "@/features/select-translations";
+import { SelectWordByWordLanguage } from "@/features/select-word-by-word-language";
+import { EnableWordByWordView } from "@/features/enable-word-by-word-view";
 
 export function RightSidebar({ }: { isMobile?: boolean } = {}) {
     const [mounted, setMounted] = useState(false);
-    const [translationFontSize, setTranslationFontSize] = useLocalStorage<number>("translation-font-size", 18);
-    const [arabicFontFace, setArabicFontFace] = useLocalStorage<string>("arabic-font-face", "uthmani");
-
-    const [selectedTranslations, setSelectedTranslations] = useLocalStorage<string[]>("selected-translations", ["bengali"]);
-    const [wbwTranslationLang, setWbwTranslationLang] = useLocalStorage<string>("wbw-translation-lang", "bengali");
-    const [showWordByWord, setShowWordByWord] = useLocalStorage<boolean>("show-word-by-word", true);
     const [showTajweed, setShowTajweed] = useLocalStorage<boolean>("show-tajweed", false);
 
     useEffect(() => {
         setTimeout(() => setMounted(true), 0);
     }, []);
-
-    // useEffect(() => {
-    //     if (!mounted) return;
-    //     document.documentElement.style.setProperty("--arabic-font-size", `${arabicFontSize}px`);
-    // }, [arabicFontSize, mounted]);
-
-    useEffect(() => {
-        if (!mounted) return;
-        document.documentElement.style.setProperty("--translation-font-size", `${translationFontSize}px`);
-    }, [translationFontSize, mounted]);
-
-    useEffect(() => {
-        if (!mounted) return;
-        document.documentElement.setAttribute("data-font", arabicFontFace);
-    }, [arabicFontFace, mounted]);
 
     // Don't render content until mounted to prevent hydration mismatches
     if (!mounted) {
@@ -77,59 +59,9 @@ export function RightSidebar({ }: { isMobile?: boolean } = {}) {
                                 </AccordionTrigger>
                                 <AccordionContent className="pt-2 pb-4 text-sm">
                                     <div className="space-y-6 flex flex-col">
-                                        <div className="space-y-3 flex flex-col">
-                                            <Label className="text-base font-medium text-foreground">Translations</Label>
-                                            <DropdownMenu>
-                                                <DropdownMenuTrigger asChild>
-                                                    <div className="flex items-center justify-between w-full px-4 py-3 bg-muted/30 border border-border/50 rounded-md cursor-pointer hover:bg-accent/50 transition-colors">
-                                                        <span className="text-sm font-medium text-foreground">
-                                                            {selectedTranslations.length === 0
-                                                                ? "None Selected"
-                                                                : selectedTranslations.length === 1
-                                                                    ? selectedTranslations[0].charAt(0).toUpperCase() + selectedTranslations[0].slice(1)
-                                                                    : "Multiple Selected"}
-                                                        </span>
-                                                        <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                                                    </div>
-                                                </DropdownMenuTrigger>
-                                                <DropdownMenuContent className="w-[--radix-dropdown-menu-trigger-width]" align="start">
-                                                    <DropdownMenuCheckboxItem
-                                                        checked={selectedTranslations.includes("bengali")}
-                                                        onCheckedChange={(checked) => {
-                                                            setSelectedTranslations((prev) => checked ? [...prev, "bengali"] : prev.filter((t) => t !== "bengali"));
-                                                        }}
-                                                    >
-                                                        Bengali
-                                                    </DropdownMenuCheckboxItem>
-                                                    <DropdownMenuCheckboxItem
-                                                        checked={selectedTranslations.includes("english")}
-                                                        onCheckedChange={(checked) => {
-                                                            setSelectedTranslations((prev) => checked ? [...prev, "english"] : prev.filter((t) => t !== "english"));
-                                                        }}
-                                                    >
-                                                        English
-                                                    </DropdownMenuCheckboxItem>
-                                                </DropdownMenuContent>
-                                            </DropdownMenu>
-                                        </div>
-
-                                        <div className="space-y-3 flex flex-col">
-                                            <Label className="text-base font-medium text-foreground">Word-by-word translations</Label>
-                                            <Select value={wbwTranslationLang} onValueChange={setWbwTranslationLang}>
-                                                <SelectTrigger className="w-full bg-muted/30 border-border/50 hover:bg-accent/50 transition-colors h-[46px]">
-                                                    <SelectValue placeholder="Select language" />
-                                                </SelectTrigger>
-                                                <SelectContent>
-                                                    <SelectItem value="bengali">Bengali</SelectItem>
-                                                    <SelectItem value="english">English</SelectItem>
-                                                </SelectContent>
-                                            </Select>
-                                        </div>
-
-                                        <div className="flex items-center justify-between">
-                                            <Label className="text-base font-medium text-foreground cursor-pointer" htmlFor="show-wbw-toggle">Show by words</Label>
-                                            <Switch id="show-wbw-toggle" checked={showWordByWord} onCheckedChange={setShowWordByWord} />
-                                        </div>
+                                        <SelectTranslationLanguage />
+                                        <SelectWordByWordLanguage />
+                                        <EnableWordByWordView />
 
                                         <div className="flex items-center justify-between">
                                             <Label className="text-base font-medium text-muted-foreground cursor-pointer" htmlFor="show-tajweed-toggle">Tajweed</Label>
@@ -148,35 +80,8 @@ export function RightSidebar({ }: { isMobile?: boolean } = {}) {
                                 </AccordionTrigger>
                                 <AccordionContent className="pt-2 pb-4 space-y-6">
                                     <ArabicFontSizeSlider />
-
-                                    <div className="space-y-4">
-                                        <div className="flex justify-between items-center">
-                                            <Label className="text-sm font-medium">Translation Font Size</Label>
-                                            <span className="text-primary text-sm font-medium">{translationFontSize}px</span>
-                                        </div>
-                                        <Slider
-                                            value={[translationFontSize]}
-                                            min={12}
-                                            max={40}
-                                            step={1}
-                                            // onValueCommit={(val) => setTranslationFontSize(val[0])}
-                                            className="cursor-pointer"
-                                        />
-                                    </div>
-
-                                    <div className="space-y-3 flex flex-col">
-                                        <Label className="text-sm font-medium">Arabic Font Face</Label>
-                                        <Select value={arabicFontFace} onValueChange={setArabicFontFace}>
-                                            <SelectTrigger className="w-full bg-background border-border hover:bg-accent transition-colors">
-                                                <SelectValue placeholder="Select a font face" />
-                                            </SelectTrigger>
-                                            <SelectContent>
-                                                <SelectItem value="uthmani">Uthmani</SelectItem>
-                                                <SelectItem value="amiri">Amiri Quran</SelectItem>
-                                                <SelectItem value="cairo">Cairo</SelectItem>
-                                            </SelectContent>
-                                        </Select>
-                                    </div>
+                                    <TranslationFontSizeSlider />
+                                    <SelectArabicFontFace />
                                 </AccordionContent>
                             </AccordionItem>
 
@@ -204,31 +109,6 @@ export function RightSidebar({ }: { isMobile?: boolean } = {}) {
 
                 </ScrollArea>
             </Tabs>
-        </div>
-    );
-}
-
-
-const ArabicFontSizeSlider = () => {
-    const [arabicFontSize, setArabicFontSize] = useLocalStorage<number>("arabic-font-size", 32);
-    const [value, setValue] = useState(32);
-    useEffect(() => {
-        document.documentElement.style.setProperty("--arabic-font-size", `${arabicFontSize}px`);
-    }, [arabicFontSize]);
-    return (
-        <div className="space-y-4">
-            <div className="flex justify-between items-center">
-                <Label className="text-sm font-medium">Arabic Font Size</Label>
-                <span className="text-primary text-sm font-medium">{value}px</span>
-            </div>
-            <Slider
-                value={[value]}
-                min={20}
-                max={64}
-                step={1}
-                onValueChange={(val) => setValue(val[0])}
-                onValueCommit={(val) => setArabicFontSize(val[0])}
-            />
         </div>
     );
 }

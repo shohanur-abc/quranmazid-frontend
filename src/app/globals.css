@@ -135,14 +135,14 @@
 
   }
 }
-  [data-font="uthmani"] {
+  [data-arabic-font="uthmani"] {
     --arabic: var(--font-uthmani);
   }
-  [data-font="amiri"] {
+  [data-arabic-font="amiri"] {
     --arabic: var(--font-amiri);
   }
 
-  [data-font="cairo"] {
+  [data-arabic-font="cairo"] {
     --arabic: var(--font-cairo);
   }
 
