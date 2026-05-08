@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 
 export const ArabicFontSizeSlider = () => {
     const [arabicFontSize, setArabicFontSize] = useLocalStorage<number>("arabic-font-size", 32);
-    const [value, setValue] = useState(32);
+    const [value, setValue] = useState(arabicFontSize);
+
     useEffect(() => {
         document.documentElement.style.setProperty("--arabic-font-size", `${arabicFontSize}px`);
     }, [arabicFontSize]);
+
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">

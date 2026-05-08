@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 
 export const TranslationFontSizeSlider = () => {
     const [translationFontSize, setTranslationFontSize] = useLocalStorage<number>("translation-font-size", 18);
-    const [value, setValue] = useState(18);
+    const [value, setValue] = useState(translationFontSize);
+
     useEffect(() => {
         document.documentElement.style.setProperty("--translation-font-size", `${translationFontSize}px`);
     }, [translationFontSize]);
+
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">
