@@ -6,6 +6,7 @@ import { useTheme } from "next-themes"
 
 import { cn } from "@/lib/utils"
 import { Moon, Sun } from "lucide-react"
+import { Button } from "./ui/button"
 
 interface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<"button"> {
 	duration?: number
@@ -74,16 +75,18 @@ export const AnimatedThemeToggler = ({
 	}, [isDark, setTheme, duration])
 
 	return (
-		<button
+		<Button
 			type="button"
 			ref={buttonRef}
 			onClick={toggleTheme}
 			className={cn(className)}
+			variant='secondary'
+			size='icon'
 			suppressHydrationWarning
 			{...props}
 		>
 			{mounted ? (isDark ? <Sun /> : <Moon />) : <Moon />}
 			<span className="sr-only">Toggle theme</span>
-		</button>
+		</Button>
 	)
 }

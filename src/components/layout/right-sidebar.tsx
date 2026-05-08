@@ -15,7 +15,6 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 
 export function RightSidebar({ }: { isMobile?: boolean } = {}) {
     const [mounted, setMounted] = useState(false);
-    const [arabicFontSize, setArabicFontSize] = useLocalStorage<number>("arabic-font-size", 32);
     const [translationFontSize, setTranslationFontSize] = useLocalStorage<number>("translation-font-size", 18);
     const [arabicFontFace, setArabicFontFace] = useLocalStorage<string>("arabic-font-face", "uthmani");
 
@@ -28,10 +27,10 @@ export function RightSidebar({ }: { isMobile?: boolean } = {}) {
         setTimeout(() => setMounted(true), 0);
     }, []);
 
-    useEffect(() => {
-        if (!mounted) return;
-        document.documentElement.style.setProperty("--arabic-font-size", `${arabicFontSize}px`);
-    }, [arabicFontSize, mounted]);
+    // useEffect(() => {
+    //     if (!mounted) return;
+    //     document.documentElement.style.setProperty("--arabic-font-size", `${arabicFontSize}px`);
+    // }, [arabicFontSize, mounted]);
 
     useEffect(() => {
         if (!mounted) return;
@@ -148,20 +147,7 @@ export function RightSidebar({ }: { isMobile?: boolean } = {}) {
                                     </div>
                                 </AccordionTrigger>
                                 <AccordionContent className="pt-2 pb-4 space-y-6">
-                                    <div className="space-y-4">
-                                        <div className="flex justify-between items-center">
-                                            <Label className="text-sm font-medium">Arabic Font Size</Label>
-                                            <span className="text-primary text-sm font-medium">{arabicFontSize}px</span>
-                                        </div>
-                                        <Slider
-                                            value={[arabicFontSize]}
-                                            min={20}
-                                            max={64}
-                                            step={1}
-                                            onValueChange={(val) => setArabicFontSize(val[0])}
-                                            className="cursor-pointer"
-                                        />
-                                    </div>
+                                    <ArabicFontSizeSlider />
 
                                     <div className="space-y-4">
                                         <div className="flex justify-between items-center">
@@ -173,7 +159,7 @@ export function RightSidebar({ }: { isMobile?: boolean } = {}) {
                                             min={12}
                                             max={40}
                                             step={1}
-                                            onValueChange={(val) => setTranslationFontSize(val[0])}
+                                            // onValueCommit={(val) => setTranslationFontSize(val[0])}
                                             className="cursor-pointer"
                                         />
                                     </div>
@@ -218,6 +204,31 @@ export function RightSidebar({ }: { isMobile?: boolean } = {}) {
 
                 </ScrollArea>
             </Tabs>
+        </div>
+    );
+}
+
+
+const ArabicFontSizeSlider = () => {
+    const [arabicFontSize, setArabicFontSize] = useLocalStorage<number>("arabic-font-size", 32);
+    const [value, setValue] = useState(32);
+    useEffect(() => {
+        document.documentElement.style.setProperty("--arabic-font-size", `${arabicFontSize}px`);
+    }, [arabicFontSize]);
+    return (
+        <div className="space-y-4">
+            <div className="flex justify-between items-center">
+                <Label className="text-sm font-medium">Arabic Font Size</Label>
+                <span className="text-primary text-sm font-medium">{value}px</span>
+            </div>
+            <Slider
+                value={[value]}
+                min={20}
+                max={64}
+                step={1}
+                onValueChange={(val) => setValue(val[0])}
+                onValueCommit={(val) => setArabicFontSize(val[0])}
+            />
         </div>
     );
 }
