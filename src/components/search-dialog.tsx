@@ -11,7 +11,8 @@ import {
   CommandGroup,
   CommandItem,
 } from "@/components/ui/command";
-import { searchAyahs, SearchResult } from "@/app/actions/searchAyahs";
+import { searchAyahs } from "@/app/actions/searchAyahs";
+import { SearchResultDto } from "@/lib/api/model";
 import { useDebounce } from "@/hooks/use-debounce";
 
 export function SearchDialog({
@@ -24,7 +25,7 @@ export function SearchDialog({
   const router = useRouter();
   const [query, setQuery] = React.useState("");
   const debouncedQuery = useDebounce(query, 300);
-  const [results, setResults] = React.useState<SearchResult[]>([]);
+  const [results, setResults] = React.useState<SearchResultDto[]>([]);
   const [loading, setLoading] = React.useState(false);
 
   React.useEffect(() => {
@@ -59,7 +60,7 @@ export function SearchDialog({
     fetchResults();
   }, [debouncedQuery]);
 
-  const onSelect = (result: SearchResult) => {
+  const onSelect = (result: SearchResultDto) => {
     setOpen(false);
     // Add scrollTo and q params to the URL for virtual list scrolling and text highlighting
     router.push(`/${result.surahNumber}?scrollTo=${result.globalIndex}&q=${encodeURIComponent(query)}`);

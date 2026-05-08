@@ -1,66 +1,19 @@
 import { SurahCard } from "@/components/surah-card";
 import { ShowMoreWrapper } from "@/components/show-more-wrapper";
-import metaData from "../../public/metadata.json";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getQuranMazidAPI } from "@/lib/api/generated";
+import { ensureApiClientInit } from "@/lib/api/init";
+import { HomeDataDto } from "@/lib/api/model";
 
-type SectionType = "page" | "sajda" | "ruku" | "manzil" | "hizb";
-
-type RefType = {
-    surahNumber: number;
-    surahStart: number;
-    surahEnd: number;
-    ayahStart: number;
-    ayahEnd: number;
-};
-
-function getSubtitle(type: SectionType, index: number): string {
-    const surahs = metaData.surah;
-    const ref = (metaData[type] as unknown as RefType[])?.[index];
-    if (!ref) return "";
-
-    switch (type) {
-        case "sajda": {
-            const surah = surahs[ref.surahNumber];
-            return surah ? `${surah.nameTransliteration}:${ref.ayahStart - surah.ayahStart + 1}` : "";
-        }
-        case "ruku": {
-            const surah = surahs[ref.surahNumber];
-            return surah ? `${surah.nameTransliteration} ${surah.surahNumber}:${ref.ayahStart - surah.ayahStart + 1}-${ref.ayahEnd - surah.ayahStart + 1}` : "";
-        }
-        case "page":
-        case "manzil":
-        case "hizb": {
-            const surah = surahs[ref.surahStart];
-            const endSurah = surahs[ref.surahEnd];
-            return surah && endSurah
-                ? `${surah.nameTransliteration} ${surah.surahNumber}:${ref.ayahStart - surah.ayahStart + 1}-${ref.ayahEnd - endSurah.ayahStart + 1}`
-                : "";
-        }
-        default:
-            return "";
-    }
+async function getHomePageData(): Promise<HomeDataDto> {
+    ensureApiClientInit();
+    const api = getQuranMazidAPI();
+    return api.getHomeData();
 }
 
-export default function Home() {
-    const surahs = metaData.surah.slice(1) as NonNullable<typeof metaData.surah[number]>[];
-
-    const juzData = metaData.juz.slice(1).map((juzItem) => {
-        const item = juzItem!;
-        const surahsInJuz = [];
-        for (let s = item.surahStart; s <= item.surahEnd; s++) {
-            surahsInJuz.push(metaData.surah[s]!);
-        }
-        return {
-            juz: item.juzNumber,
-            surahs: surahsInJuz
-        };
-    });
-
-    const pages = metaData.page.slice(1).map(p => p!.pageNumber);
-    const sajdas = metaData.sajda.slice(1).map(s => s!.sajdaId);
-    const rukus = metaData.ruku.slice(1).map(r => r!.rukuNumber);
-    const manzils = metaData.manzil.slice(1).map(m => m!.manzilNumber);
-    const hizbQuarters = metaData.hizb.slice(1).map(h => h!.hizbNumber);
+export default async function Home() {
+    const data = await getHomePageData();
+    const { surahs, juzData, pages, sajdas, rukus, manzils, hizbQuarters } = data;
 
     return (
         <div className="bg-background min-h-screen text-foreground font-sans p-4 @3xl:p-8 max-w-7xl mx-auto">
@@ -86,7 +39,7 @@ export default function Home() {
                             <SurahCard
                                 key={idx.surahNumber}
                                 idx={String(idx.surahNumber)}
-                                title={idx.nameTransliteration}
+                                title={idx.nameTransliteration ?? `Surah ${idx.surahNumber}`}
                                 subtitle={idx.nameMeaning}
                                 arabicName={idx.nameArabic}
                                 href={`/surah/${idx.surahNumber}`}
@@ -105,7 +58,7 @@ export default function Home() {
                                         <SurahCard
                                             key={`${idx.juz}-${surah.surahNumber}`}
                                             idx={String(surah.surahNumber)}
-                                            title={surah.nameTransliteration}
+                                            title={surah.nameTransliteration ?? `Surah ${surah.surahNumber}`}
                                             subtitle={surah.nameMeaning}
                                             href={`/surah/${surah.surahNumber}`}
                                         />
@@ -120,11 +73,11 @@ export default function Home() {
                     <ShowMoreWrapper className="grid grid-cols-1 @3xl:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-5 gap-4 w-full" initialCount={50} step={50}>
                         {pages.map((idx) => (
                             <SurahCard
-                                key={idx}
-                                idx={String(idx).padStart(2, '0')}
-                                title={`Page ${String(idx).padStart(2, '0')}`}
-                                subtitle={getSubtitle("page", idx)}
-                                href={`/page/${idx}`}
+                                key={idx.id}
+                                idx={String(idx.id).padStart(2, '0')}
+                                title={`Page ${String(idx.id).padStart(2, '0')}`}
+                                subtitle={idx.subtitle}
+                                href={`/page/${idx.id}`}
                             />
                         ))}
                     </ShowMoreWrapper>
@@ -134,11 +87,11 @@ export default function Home() {
                     <ShowMoreWrapper className="grid grid-cols-1 @3xl:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-5 gap-4 w-full" initialCount={50} step={50}>
                         {rukus.map((idx) => (
                             <SurahCard
-                                key={idx}
-                                idx={String(idx).padStart(2, '0')}
-                                title={`Ruku ${String(idx).padStart(2, '0')}`}
-                                subtitle={getSubtitle("ruku", idx)}
-                                href={`/ruku/${idx}`}
+                                key={idx.id}
+                                idx={String(idx.id).padStart(2, '0')}
+                                title={`Ruku ${String(idx.id).padStart(2, '0')}`}
+                                subtitle={idx.subtitle}
+                                href={`/ruku/${idx.id}`}
                             />
                         ))}
                     </ShowMoreWrapper>
@@ -148,11 +101,11 @@ export default function Home() {
                     <ShowMoreWrapper className="grid grid-cols-1 @3xl:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-5 gap-4 w-full" initialCount={7} step={7}>
                         {manzils.map((idx) => (
                             <SurahCard
-                                key={idx}
-                                idx={String(idx).padStart(2, '0')}
-                                title={`Manzil ${String(idx).padStart(2, '0')}`}
-                                subtitle={getSubtitle("manzil", idx)}
-                                href={`/manzil/${idx}`}
+                                key={idx.id}
+                                idx={String(idx.id).padStart(2, '0')}
+                                title={`Manzil ${String(idx.id).padStart(2, '0')}`}
+                                subtitle={idx.subtitle}
+                                href={`/manzil/${idx.id}`}
                             />
                         ))}
                     </ShowMoreWrapper>
@@ -162,11 +115,11 @@ export default function Home() {
                     <ShowMoreWrapper className="grid grid-cols-1 @3xl:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-5 gap-4 w-full" initialCount={50} step={50}>
                         {hizbQuarters.map((idx) => (
                             <SurahCard
-                                key={idx}
-                                idx={String(idx).padStart(2, '0')}
-                                title={`Hizb ${String(idx).padStart(2, '0')}`}
-                                subtitle={getSubtitle("hizb", idx)}
-                                href={`/hizb/${idx}`}
+                                key={idx.id}
+                                idx={String(idx.id).padStart(2, '0')}
+                                title={`Hizb ${String(idx.id).padStart(2, '0')}`}
+                                subtitle={idx.subtitle}
+                                href={`/hizb/${idx.id}`}
                             />
                         ))}
                     </ShowMoreWrapper>
@@ -176,11 +129,11 @@ export default function Home() {
                     <ShowMoreWrapper className="grid grid-cols-1 @3xl:grid-cols-2 @5xl:grid-cols-3 @7xl:grid-cols-5 gap-4 w-full" initialCount={15} step={15}>
                         {sajdas.map((idx) => (
                             <SurahCard
-                                key={idx}
-                                idx={String(idx).padStart(2, '0')}
-                                title={`Sajda ${String(idx).padStart(2, '0')}`}
-                                subtitle={getSubtitle("sajda", idx)}
-                                href={`/sajda/${idx}`}
+                                key={idx.id}
+                                idx={String(idx.id).padStart(2, '0')}
+                                title={`Sajda ${String(idx.id).padStart(2, '0')}`}
+                                subtitle={idx.subtitle}
+                                href={`/sajda/${idx.id}`}
                             />
                         ))}
                     </ShowMoreWrapper>

@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { AyahCard, AyahCardSkeleton } from "@/components/ayah-card";
-import { AyahData, getAyahs } from "@/app/actions/getAyahs";
+import { getAyahs } from "@/app/actions/getAyahs";
+import { AyahDataDto } from "@/lib/api/model";
 import { toast } from "sonner";
 
 const PAGE_SIZE = 10;
@@ -14,7 +15,7 @@ interface InfiniteAyahListProps {
     globalStart: number;
     globalEnd: number;
     displayTitle: ReactNode;
-    initialAyahs?: AyahData[];
+    initialAyahs?: AyahDataDto[];
 }
 
 export function InfiniteAyahList({ globalStart, globalEnd, displayTitle, initialAyahs = [] }: InfiniteAyahListProps) {
