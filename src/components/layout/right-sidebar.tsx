@@ -9,7 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useLocalStorage } from "@/hooks/use-local-storage";
-import { ArabicFontSizeSlider } from "@/features/slide-font-size.tsx";
+import { ArabicFontSizeSlider } from "@/features/slide-arabic-font-size.tsx";
 import { TranslationFontSizeSlider } from "@/features/slide-translation-font-size";
 import { SelectArabicFontFace } from "@/features/select-arabic-font-face";
 import { SelectTranslationLanguage } from "@/features/select-translations";

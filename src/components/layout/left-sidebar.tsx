@@ -87,7 +87,6 @@ export function LeftSidebar() {
                                 title={`Juz ${juz.juzNumber}`}
                                 subtitle={`Surah ${surahs[juz.surahStart - 1]?.nameTransliteration}`}
                                 isActive={isMatch}
-                                classNames={{ card: "py-3" }}
                             />
                         );
                     })}

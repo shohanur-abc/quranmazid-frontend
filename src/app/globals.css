@@ -118,7 +118,7 @@
 }
 
 .dark {
-  --background: oklch(0.17 0.01 145);
+  --background: oklch(0.1591 0 0);
   --foreground: oklch(0.92 0.01 145);
 
   --card: oklch(0.19 0.01 145);
@@ -127,7 +127,7 @@
   --popover: oklch(0.17 0.01 145);
   --popover-foreground: oklch(0.92 0.01 145);
 
-  --primary: oklch(0.42 0.12 145);
+  --primary: oklch(0.5408 0.1234 140.97);
   --primary-foreground: oklch(0.98 0.01 145);
 
   --secondary: oklch(0.21 0.01 145);
@@ -139,7 +139,7 @@
   --accent: oklch(0.24 0.02 145);
   --accent-foreground: oklch(0.92 0.01 145);
 
-  --border: oklch(0.30 0.01 145 / 0.25);
+  --border: oklch(0.2478 0 0);
   --input: oklch(0.30 0.01 145 / 0.35);
   --ring: oklch(0.42 0.12 145);
 

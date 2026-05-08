@@ -4,7 +4,7 @@ import { useLocalStorage } from "@/hooks/use-local-storage";
 import { useEffect, useState } from "react";
 
 export const TranslationFontSizeSlider = () => {
-    const [translationFontSize, setTranslationFontSize] = useLocalStorage<number>("translation-font-size", 18);
+    const [translationFontSize, setTranslationFontSize] = useLocalStorage<number>("translation-font-size", 14);
     const [value, setValue] = useState(translationFontSize);
 
     useEffect(() => {
@@ -19,8 +19,8 @@ export const TranslationFontSizeSlider = () => {
             </div>
             <Slider
                 value={[value]}
-                min={20}
-                max={64}
+                min={14}
+                max={44}
                 step={1}
                 onValueChange={(val) => setValue(val[0])}
                 onValueCommit={(val) => setTranslationFontSize(val[0])}

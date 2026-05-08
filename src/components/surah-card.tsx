@@ -13,12 +13,12 @@ export const SurahCard = ({
     return (
         <Link href={href}
             className={cn(
-                "group/card flex w-full min-w-[200px] cursor-pointer select-none items-center justify-between gap-5 rounded-md border px-4 py-4 hover:border-primary/50 transition-colors bg-card hover:bg-card/80",
+                "group/card flex h-19 w-full min-w-[200px] cursor-pointer select-none items-center justify-between gap-5 rounded-[.75rem] border px-4 py-4 hover:border-primary/50 transition-colors hover:bg-primary/7",
                 isActive && "active border-primary/30 bg-primary/10", cns?.card
             )}
         >
-            <div className={cn("flex size-[32px] min-h-8 min-w-8 rotate-45 items-center justify-center rounded-[6px] bg-accent group-hover/card:bg-primary/10 group-[.active]/card:bg-primary/20", cns?.idx)}>
-                <span className="-rotate-45 text-muted-foreground font-medium group-hover/card:text-primary group-[.active]/card:text-primary text-sm">
+            <div className={cn("flex size-[32px] min-h-8 min-w-8 rotate-45 items-center justify-center rounded-[6px] bg-accent group-hover/card:bg-primary group-[.active]/card:bg-primary", cns?.idx)}>
+                <span className="-rotate-45 text-muted-foreground font-medium group-hover/card:text-white group-[.active]/card:text-white text-sm">
                     {idx}
                 </span>
             </div>
