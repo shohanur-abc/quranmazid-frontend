@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { AyahCard, AyahCardSkeleton } from "@/components/ayah-card";
-import { getAyahs } from "@/app/actions/getAyahs";
+import { getAyahs } from "@/api/get-ayahs";
 import { AyahDataDto } from "@/lib/api/model";
 import { toast } from "sonner";
 

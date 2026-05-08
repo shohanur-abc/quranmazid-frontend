@@ -11,7 +11,7 @@ import {
     CommandGroup,
     CommandItem,
 } from "@/components/ui/command";
-import { searchAyahs } from "@/app/actions/searchAyahs";
+import { searchAyahs } from "@/api/search-ayahs";
 import { SearchResultDto } from "@/lib/api/model";
 import { useDebounce } from "@/hooks/use-debounce";
 

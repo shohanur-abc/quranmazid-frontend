@@ -1,15 +1,12 @@
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { useLocalStorage } from "@/hooks/use-local-storage";
-import { useEffect, useState } from "react";
+import { useUserPreferencesStore } from "@/store/user-preferences.store";
+import { useState } from "react";
 
 export const ArabicFontSizeSlider = () => {
-    const [arabicFontSize, setArabicFontSize] = useLocalStorage<number>("arabic-font-size", 32);
+    const arabicFontSize = useUserPreferencesStore((state) => state.arabicFontSize);
+    const setArabicFontSize = useUserPreferencesStore((state) => state.setArabicFontSize);
     const [value, setValue] = useState(arabicFontSize);
-
-    useEffect(() => {
-        document.documentElement.style.setProperty("--arabic-font-size", `${arabicFontSize}px`);
-    }, [arabicFontSize]);
 
     return (
         <div className="space-y-4">

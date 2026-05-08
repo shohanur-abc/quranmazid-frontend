@@ -1,18 +1,20 @@
 import { SurahCard } from "@/components/surah-card";
 import { ShowMoreWrapper } from "@/components/show-more-wrapper";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getQuranMazidAPI } from "@/lib/api/generated";
-import { ensureApiClientInit } from "@/lib/api/init";
-import { HomeDataDto } from "@/lib/api/model";
+import { getHomePageData } from "@/api/get-home-page-data";
 
-async function getHomePageData(): Promise<HomeDataDto> {
-    ensureApiClientInit();
-    const api = getQuranMazidAPI();
-    return api.getHomeData();
-}
 
 export default async function Home() {
     const data = await getHomePageData();
+
+    if (!data) {
+        return (
+            <div className="bg-background min-h-screen text-foreground font-sans p-4 @3xl:p-8 max-w-7xl mx-auto">
+                <h1 className="text-2xl font-bold">Failed to load data. Please try again later.</h1>
+            </div>
+        );
+    }
+
     const { surahs, juzData, pages, sajdas, rukus, manzils, hizbQuarters } = data;
 
     return (

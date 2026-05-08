@@ -7,6 +7,7 @@ import { AyahActionsDesktop } from "./ayah-actions-desktop";
 import { AyahArabicText, AyahWord } from "./ayah-arabic-text";
 import { AyahTranslations, AyahTranslation } from "./ayah-translations";
 import { useLocalStorage } from "@/hooks/use-local-storage";
+import { useUserPreferencesStore } from "@/store/user-preferences.store";
 
 export * from "./rail-icon-button";
 export * from "./ayah-actions-mobile";
@@ -52,19 +53,45 @@ export function AyahCard({
     extraMenuActions = [],
     highlightQuery,
 }: AyahCardProps) {
-    const [showWordByWord] = useLocalStorage<boolean>("show-word-by-word", true);
-    const [selectedTranslations] = useLocalStorage<string[]>("selected-translations", ["bengali"]);
+    const showWordByWord = useUserPreferencesStore((state) => state.showWordByWord)
+    const selectedTranslations = useUserPreferencesStore((state) => state.translations);
     const [wbwTranslationLang] = useLocalStorage<string>("wbw-translation-lang", "bengali");
 
-    const filteredTranslations = translations.filter(t => selectedTranslations.includes((t as any).language === "bn" ? "bengali" : "english"));
-    
+    const filteredTranslations = translations.filter((translation) => {
+        const languageKey = translation.language === "bn"
+            ? "bengali"
+            : translation.language === "en"
+                ? "english"
+                : null;
+
+        return languageKey ? selectedTranslations.includes(languageKey) : true;
+    });
+
     // Add WbW translations to the words
-    const mappedWords = words?.map(word => {
-        const wbw = (word as any).translations?.find((t: any) => typeof t.translation_id === "number" && (wbwTranslationLang === "bengali" && t.translation_id === 161 || wbwTranslationLang === "english" && t.translation_id === 20));
+    type WordTranslation = {
+        translation_id?: number;
+        text?: string;
+    };
+
+    type AyahWordWithTranslations = AyahWord & {
+        translations?: WordTranslation[];
+    };
+
+    const mappedWords = words?.map((word) => {
+        const wordWithTranslations = word as AyahWordWithTranslations;
+        const wbw = wordWithTranslations.translations?.find((translation) => {
+            if (typeof translation.translation_id !== "number") return false;
+
+            const isBengali = wbwTranslationLang === "bengali" && translation.translation_id === 161;
+            const isEnglish = wbwTranslationLang === "english" && translation.translation_id === 20;
+
+            return isBengali || isEnglish;
+        });
+
         return {
             ...word,
-            tooltip: wbw ? wbw.text : word.tooltip
-        }
+            tooltip: wbw?.text ?? word.tooltip,
+        };
     });
 
     const menuActions: AyahMenuAction[] = [

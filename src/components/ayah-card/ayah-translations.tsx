@@ -1,8 +1,10 @@
 import * as React from "react";
 import { HighlightText } from "@/components/ui/highlight-text";
+import type { AyahTranslationDtoLanguage } from "@/lib/api/model/ayahTranslationDtoLanguage";
 
 export type AyahTranslation = {
     id: string | number;
+    language?: AyahTranslationDtoLanguage;
     source: string;
     text: string;
 };

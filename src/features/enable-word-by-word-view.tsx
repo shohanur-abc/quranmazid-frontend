@@ -1,9 +1,10 @@
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { useLocalStorage } from "@/hooks/use-local-storage";
+import { useUserPreferencesStore } from "@/store/user-preferences.store";
 
 export const EnableWordByWordView = () => {
-    const [showWordByWord, setShowWordByWord] = useLocalStorage<boolean>("show-word-by-word", true);
+    const showWordByWord = useUserPreferencesStore((state) => state.showWordByWord)
+    const setShowWordByWord = useUserPreferencesStore((state) => state.setShowWordByWord)
 
     return (
         <div className="flex items-center justify-between">

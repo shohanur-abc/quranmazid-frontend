@@ -1,10 +1,21 @@
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
-import { useLocalStorage } from "@/hooks/use-local-storage";
+import { useUserPreferencesStore } from "@/store/user-preferences.store";
+import { TranslationType } from "@/types";
 import { ChevronRight } from "lucide-react";
 
+
 export const SelectTranslationLanguage = () => {
-    const [selectedTranslations, setSelectedTranslations] = useLocalStorage<string[]>("selected-translations", ["bengali"]);
+    const selectedTranslations = useUserPreferencesStore((state) => state.translations);
+    const setSelectedTranslations = useUserPreferencesStore((state) => state.setTranslations);
+
+    const toggleTranslation = (translation: TranslationType, checked: boolean) => {
+        const nextTranslations = checked
+            ? Array.from(new Set([...selectedTranslations, translation]))
+            : selectedTranslations.filter((item) => item !== translation);
+
+        setSelectedTranslations(nextTranslations);
+    };
 
     return (
         <div className="space-y-3 flex flex-col">
@@ -26,7 +37,7 @@ export const SelectTranslationLanguage = () => {
                     <DropdownMenuCheckboxItem
                         checked={selectedTranslations.includes("bengali")}
                         onCheckedChange={(checked) => {
-                            setSelectedTranslations((prev) => checked ? [...prev, "bengali"] : prev.filter((t) => t !== "bengali"));
+                            toggleTranslation("bengali", Boolean(checked));
                         }}
                     >
                         Bengali
@@ -34,7 +45,7 @@ export const SelectTranslationLanguage = () => {
                     <DropdownMenuCheckboxItem
                         checked={selectedTranslations.includes("english")}
                         onCheckedChange={(checked) => {
-                            setSelectedTranslations((prev) => checked ? [...prev, "english"] : prev.filter((t) => t !== "english"));
+                            toggleTranslation("english", Boolean(checked));
                         }}
                     >
                         English

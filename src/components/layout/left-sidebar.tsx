@@ -1,17 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent as $TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 import metadata from "../../../public/metadata.json";
 import { usePathname } from "next/navigation";
 import { SurahCard } from "../surah-card";
+import { PersistentScrollWrapper } from "../persistent-scroll-wrapper";
+import { cn } from "@/lib/utils";
 
 export function LeftSidebar() {
-
     const pathname = usePathname() || "";
-    const [activeTab, setActiveTab] = useState<"surah" | "juz" | "page">("surah");
+    const [activeTab, setActiveTab] = useState<"surah" | "juz" | "page">(() => {
+        const view = pathname.split("/")[1];
+        if (view === "surah" || view === "juz" || view === "page") return view;
+        return "surah";
+    });
+
     const [searchQuery, setSearchQuery] = useState("");
 
     const surahs = metadata.surah.slice(1);
@@ -39,10 +45,14 @@ export function LeftSidebar() {
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "surah" | "juz" | "page")} className="flex h-full flex-col bg-background text-foreground border-r">
             <div className="p-4 flex flex-col gap-4">
                 <div className="w-full">
-                    <TabsList className="grid w-full grid-cols-3 bg-foreground/5 p-1 rounded-full">
-                        <TabsTrigger className="rounded-full data-[state=active]:bg-foreground/10" value="surah">Surah</TabsTrigger>
-                        <TabsTrigger className="rounded-full data-[state=active]:bg-foreground/10" value="juz">Juz</TabsTrigger>
-                        <TabsTrigger className="rounded-full data-[state=active]:bg-foreground/10" value="page">Page</TabsTrigger>
+                    <TabsList className="grid w-full grid-cols-3 bg-foreground/5 p-1 rounded-full">{[
+                        { label: "Surah", value: "surah", },
+                        { label: "Juz", value: "juz", },
+                        { label: "Page", value: "page", },
+                    ].map((tab) => (
+                        <TabsTrigger key={tab.value} className="rounded-full data-[state=active]:bg-foreground/10" value={tab.value}>
+                            {tab.label}
+                        </TabsTrigger>))}
                     </TabsList>
                 </div>
                 <div className="relative">
@@ -56,8 +66,8 @@ export function LeftSidebar() {
                 </div>
             </div>
 
-            <div className="flex-1  overflow-y-auto scrollbar-thin ">
-                <TabsContent value="surah" className="flex flex-col gap-2 p-4 pt-0 m-0">
+            {activeTab === "surah" && (
+                <TabsContent value="surah" scrollKey="surah-list">
                     {filteredSurahs.map((surah) => {
                         if (!surah) return null;
                         const isMatch = isActive(`/${surah.surahNumber}`) || isActive(`/surah/${surah.surahNumber}`);
@@ -65,7 +75,7 @@ export function LeftSidebar() {
                             <SurahCard
                                 key={surah.surahNumber}
                                 idx={surah.surahNumber}
-                                href={`/${surah.surahNumber}`}
+                                href={`/surah/${surah.surahNumber}`}
                                 title={surah.nameTransliteration}
                                 subtitle={surah.nameMeaning}
                                 isActive={isMatch}
@@ -74,8 +84,10 @@ export function LeftSidebar() {
                         );
                     })}
                 </TabsContent>
+            )}
 
-                <TabsContent value="juz" className="flex flex-col gap-2 p-4 pt-0 m-0">
+            {activeTab === "juz" && (
+                <TabsContent value="juz" scrollKey="juz-list">
                     {filteredJuzs.map((juz) => {
                         if (!juz) return null;
                         const isMatch = isActive(`/juz/${juz.juzNumber}`);
@@ -91,8 +103,10 @@ export function LeftSidebar() {
                         );
                     })}
                 </TabsContent>
+            )}
 
-                <TabsContent value="page" className="flex flex-col gap-2 p-4 pt-0 m-0">
+            {activeTab === "page" && (
+                <TabsContent value="page" scrollKey="page-list">
                     {filteredPages.map((page) => {
                         if (!page) return null;
                         const isMatch = isActive(`/page/${page.pageNumber}`);
@@ -109,7 +123,17 @@ export function LeftSidebar() {
                         );
                     })}
                 </TabsContent>
-            </div>
+            )}
         </Tabs>
+    );
+}
+
+const TabsContent = ({ value, className, children, scrollKey }: { value: string; className?: string; children: React.ReactNode; scrollKey: string }): React.ReactNode => {
+    return (
+        <PersistentScrollWrapper scrollKey={scrollKey} className="flex-1 scrollbar-thin overflow-y-auto">
+            <$TabsContent value={value} className={cn("flex flex-col gap-2 p-4 pt-0 m-0", className)}>
+                {children}
+            </$TabsContent>
+        </PersistentScrollWrapper>
     );
 }

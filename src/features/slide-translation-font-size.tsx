@@ -1,15 +1,13 @@
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
-import { useLocalStorage } from "@/hooks/use-local-storage";
-import { useEffect, useState } from "react";
+import { useUserPreferencesStore } from "@/store/user-preferences.store";
+import { useState } from "react";
 
 export const TranslationFontSizeSlider = () => {
-    const [translationFontSize, setTranslationFontSize] = useLocalStorage<number>("translation-font-size", 14);
+    const translationFontSize = useUserPreferencesStore((state) => state.translationFontSize);
+    const setTranslationFontSize = useUserPreferencesStore((state) => state.setTranslationFontSize);
     const [value, setValue] = useState(translationFontSize);
 
-    useEffect(() => {
-        document.documentElement.style.setProperty("--translation-font-size", `${translationFontSize}px`);
-    }, [translationFontSize]);
 
     return (
         <div className="space-y-4">
