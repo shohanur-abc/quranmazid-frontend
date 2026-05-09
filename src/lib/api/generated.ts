@@ -17,73 +17,67 @@ import type {
 
 import { customInstance } from './http-client';
 export const getQuranMazidAPI = () => {
-  const getHello = (
+const getHello = (
 
-  ) => {
-    return customInstance<void>(
-      {
-        url: `/`, method: 'GET'
-      },
-    );
-  }
+ ) => {
+      return customInstance<void>(
+      {url: `/`, method: 'GET'
+    },
+      );
+    }
 
-  /**
-   * @summary Get homepage data
-   */
-  const getHomeData = (
+/**
+ * @summary Get homepage data
+ */
+const getHomeData = (
 
-  ) => {
-    return customInstance<HomeDataDto>(
-      {
-        url: `/ayahs/home`, method: 'GET'
-      },
-    );
-  }
+ ) => {
+      return customInstance<HomeDataDto>(
+      {url: `/ayahs/home`, method: 'GET'
+    },
+      );
+    }
 
-  /**
-   * @summary Resolve a slug to ayah range data
-   */
-  const resolveSlug = (
+/**
+ * @summary Resolve a slug to ayah range data
+ */
+const resolveSlug = (
     params: ResolveSlugParams,
-  ) => {
-    return customInstance<ResolvedSlugDto>(
-      {
-        url: `/ayahs/resolve-slug`, method: 'GET',
+ ) => {
+      return customInstance<ResolvedSlugDto>(
+      {url: `/ayahs/resolve-slug`, method: 'GET',
         params
-      },
-    );
-  }
+    },
+      );
+    }
 
-  /**
-   * @summary Get ayahs by global range
-   */
-  const getAyahs = (
+/**
+ * @summary Get ayahs by global range
+ */
+const getAyahs = (
     params: GetAyahsParams,
-  ) => {
-    return customInstance<AyahDataDto[]>(
-      {
-        url: `/ayahs`, method: 'GET',
+ ) => {
+      return customInstance<AyahDataDto[]>(
+      {url: `/ayahs`, method: 'GET',
         params
-      },
-    );
-  }
+    },
+      );
+    }
 
-  /**
-   * @summary Search ayahs by translation text
-   */
-  const searchAyahs = (
+/**
+ * @summary Search ayahs by translation text
+ */
+const searchAyahs = (
     params: SearchAyahsParams,
-  ) => {
-    return customInstance<SearchResultDto[]>(
-      {
-        url: `/ayahs/search`, method: 'GET',
+ ) => {
+      return customInstance<SearchResultDto[]>(
+      {url: `/ayahs/search`, method: 'GET',
         params
-      },
-    );
-  }
+    },
+      );
+    }
 
-  return { getHello, getHomeData, resolveSlug, getAyahs, searchAyahs }
-};
+return {getHello,getHomeData,resolveSlug,getAyahs,searchAyahs}};
 export type GetHelloResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['getHello']>>>
 export type GetHomeDataResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['getHomeData']>>>
 export type ResolveSlugResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['resolveSlug']>>>

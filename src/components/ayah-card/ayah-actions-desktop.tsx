@@ -1,44 +1,27 @@
 "use client";
 
 import * as React from "react";
-import { Play, BookOpen, Bookmark, Ellipsis } from "lucide-react";
+import { Ellipsis } from "lucide-react";
 import { RailIconButton } from "./rail-icon-button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import type { AyahMenuAction } from "./ayah-actions-mobile";
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, } from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
+import { ayahActions } from "./actions";
 
-export interface AyahActionsDesktopProps {
-    onPlay?: () => void;
-    onTafsir?: () => void;
-    onBookmark?: () => void;
-    menuActions: AyahMenuAction[];
-}
 
-export function AyahActionsDesktop({
-    onPlay,
-    onTafsir,
-    onBookmark,
-    menuActions,
-}: AyahActionsDesktopProps) {
+export function AyahActionsDesktop(props: React.ComponentProps<"div">) {
     return (
-        <div className="flex flex-col items-center gap-2 @max-3xl:hidden">
-            <RailIconButton label="Play" onClick={onPlay}>
-                <Play />
-            </RailIconButton>
-
-            <RailIconButton label="Tafsir" onClick={onTafsir}>
-                <BookOpen />
-            </RailIconButton>
-
-            <RailIconButton label="Bookmark" onClick={onBookmark}>
-                <Bookmark />
-            </RailIconButton>
+        <div {...props}>
+            {ayahActions.filter(action => !action.hidden).map((action) => (
+                <RailIconButton
+                    key={action.label}
+                    label={action.label}
+                    onClick={action.onClick}
+                    disabled={action.disabled}
+                >
+                    {action.icon}
+                </RailIconButton>
+            ))}
 
             <DropdownMenu>
                 <Tooltip>
@@ -49,7 +32,7 @@ export function AyahActionsDesktop({
                             </Button>
                         </DropdownMenuTrigger>
                     </TooltipTrigger>
-                    <TooltipContent side="left">More</TooltipContent>
+                    <TooltipContent side="right">More</TooltipContent>
                 </Tooltip>
 
                 <DropdownMenuContent
@@ -57,7 +40,7 @@ export function AyahActionsDesktop({
                     side="bottom"
                     className="w-40 border rounded-sm bg-background p-0 shadow-xl"
                 >
-                    {menuActions.map((action) => (
+                    {ayahActions.filter(action => action.hidden).map((action) => (
                         <DropdownMenuItem
                             key={action.label}
                             onClick={action.onClick}

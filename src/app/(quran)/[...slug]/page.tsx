@@ -2,6 +2,7 @@ import { InfiniteAyahList } from '@/components/infinite-ayah-list';
 import { getAyahs } from '../../../api/get-ayahs';
 import { ReactNode } from 'react';
 import { resolveSlug } from '@/api/resolve-slug';
+import { redirect } from 'next/navigation';
 
 export const dynamic = 'force-static';
 export const dynamicParams = false;
@@ -12,6 +13,8 @@ export { generateStaticParams } from './ssg';
 
 export default async function DynamicRoute({ params }: { params: Promise<{ slug: string[] }> }) {
     const { slug } = await params;
+    if (Number(slug[0])) redirect(`/surah/${slug[0]}`);
+
     const resolved = await resolveSlug(slug);
 
     if (!resolved) {

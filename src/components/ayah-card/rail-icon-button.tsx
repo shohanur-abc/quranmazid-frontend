@@ -24,7 +24,6 @@ export function RailIconButton({
         <Tooltip>
             <TooltipTrigger asChild>
                 <Button
-                    data-state="closed"
                     aria-label={label}
                     variant='ghost'
                     type="button"
@@ -36,7 +35,7 @@ export function RailIconButton({
                     {children}
                 </Button>
             </TooltipTrigger>
-            <TooltipContent side="left">{label}</TooltipContent>
+            <TooltipContent side="right">{label}</TooltipContent>
         </Tooltip>
     );
 }

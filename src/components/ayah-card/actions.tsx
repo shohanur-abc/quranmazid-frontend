@@ -16,18 +16,21 @@ export const ayahActions: AyahActionsProps[] = [
     {
         label: "Copy Ayah",
         icon: <Copy />,
+        hidden: true,
     },
     {
         label: "Copy Link",
         icon: <LinkIcon />,
+        hidden: true,
     },
     {
         label: "Share Ayah",
         icon: <Share2 />,
+        hidden: true,
     },
 ]
 
-interface AyahActionsProps {
+export interface AyahActionsProps {
     label: string;
     icon: React.ReactNode;
     onClick?: () => void;

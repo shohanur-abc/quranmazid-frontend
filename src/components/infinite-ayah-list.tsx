@@ -1,7 +1,6 @@
 "use client";
 
 import React, { ReactNode, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { AyahCard, AyahCardSkeleton } from "@/components/ayah-card";
@@ -69,7 +68,7 @@ export function InfiniteAyahList({ globalStart, globalEnd, displayTitle, initial
         count: totalAyahs,
         getScrollElement: () => scrollElement,
         estimateSize: () => 300, // Estimated height of an AyahCard in pixels
-        overscan: 10, // Render 3 items outside of the visible area
+        overscan: 10, // Render items outside of the visible area
     });
 
     useEffect(() => {
@@ -141,7 +140,7 @@ export function InfiniteAyahList({ globalStart, globalEnd, displayTitle, initial
             <h1 className="text-3xl font-bold text-center mb-6 ">
                 {displayTitle}
             </h1>
-            <div
+            <ol
                 style={{
                     height: `${virtualizer.getTotalSize()}px`,
                     width: '100%',
@@ -153,7 +152,7 @@ export function InfiniteAyahList({ globalStart, globalEnd, displayTitle, initial
                     const ayah = allAyahs[virtualItem.index];
 
                     return (
-                        <div
+                        <li
                             key={virtualItem.key}
                             data-index={virtualItem.index}
                             ref={virtualizer.measureElement}
@@ -176,20 +175,14 @@ export function InfiniteAyahList({ globalStart, globalEnd, displayTitle, initial
                                         words={ayah.words}
                                         translations={ayah.translations}
                                         verseNumber={ayah.ayahNumber}
-                                        onBookmark={() => toast.info('this feature isnt implemented yet')}
-                                        onCopyAyah={() => toast.info('this feature isnt implemented yet')}
-                                        onCopyLink={() => toast.info('this feature isnt implemented yet')}
-                                        onShare={() => toast.info('this feature isnt implemented yet')}
-                                        onPlay={() => toast.info('this feature isnt implemented yet')}
-                                        onTafsir={() => toast.info('this feature isnt implemented yet')}
                                         highlightQuery={highlightQuery}
                                     />
                                 )
                             )}
-                        </div>
+                        </li>
                     );
                 })}
-            </div>
+            </ol>
         </div>
     );
 }

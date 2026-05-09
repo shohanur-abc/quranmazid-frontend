@@ -1,16 +1,10 @@
-import * as React from "react";
 import { HighlightText } from "@/components/ui/highlight-text";
-import type { AyahTranslationDtoLanguage } from "@/lib/api/model/ayahTranslationDtoLanguage";
+import { AyahTranslationDto } from "@/lib/api/model";
 
-export type AyahTranslation = {
-    id: string | number;
-    language?: AyahTranslationDtoLanguage;
-    source: string;
-    text: string;
-};
+
 
 export interface AyahTranslationsProps {
-    translations: AyahTranslation[];
+    translations: AyahTranslationDto[];
     highlightQuery?: string;
 }
 
@@ -20,12 +14,9 @@ export function AyahTranslations({ translations, highlightQuery }: AyahTranslati
             {translations.map((translation) => (
                 <div key={translation.id} className="space-y-1">
                     <p className="text-muted-foreground text-sm">
-                        {translation.source}
+                        {translation.translator.toLocaleUpperCase()}
                     </p>
-                    <p
-                        className=""
-                        style={{ fontSize: "var(--translation-font-size)" }}
-                    >
+                    <p style={{ fontSize: "var(--translation-font-size)" }} >
                         <HighlightText text={translation.text} query={highlightQuery} />
                     </p>
                 </div>
