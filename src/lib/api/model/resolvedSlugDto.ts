@@ -7,6 +7,7 @@
  */
 import type { MetadataEntryDto } from './metadataEntryDto';
 import type { ResolvedSlugDtoRouteType } from './resolvedSlugDtoRouteType';
+import type { StartingSurahDto } from './startingSurahDto';
 
 export interface ResolvedSlugDto {
   routeType: ResolvedSlugDtoRouteType;
@@ -15,4 +16,6 @@ export interface ResolvedSlugDto {
   globalStart: number;
   globalEnd: number;
   typeData: MetadataEntryDto;
+  startingSurah?: StartingSurahDto;
+  startingAyahNumber: number;
 }

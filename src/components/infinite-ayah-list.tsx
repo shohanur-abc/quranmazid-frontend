@@ -6,7 +6,6 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import { AyahCard, AyahCardSkeleton } from "@/components/ayah-card";
 import { getAyahs } from "@/api/get-ayahs";
 import { AyahDataDto } from "@/lib/api/model";
-import { toast } from "sonner";
 
 const PAGE_SIZE = 10;
 
@@ -136,10 +135,8 @@ export function InfiniteAyahList({ globalStart, globalEnd, displayTitle, initial
     }
 
     return (
-        <div className="flex flex-col gap-8 max-w-4xl mx-auto w-full p-4 relative">
-            <h1 className="text-3xl font-bold text-center mb-6 ">
-                {displayTitle}
-            </h1>
+        <div className="flex flex-col max-w-4xl mx-auto w-full p-4 relative">
+            {displayTitle}
             <ol
                 style={{
                     height: `${virtualizer.getTotalSize()}px`,

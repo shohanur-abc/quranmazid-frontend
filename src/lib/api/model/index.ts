@@ -20,3 +20,5 @@ export * from './resolvedSlugDtoRouteType';
 export * from './resolveSlugParams';
 export * from './searchAyahsParams';
 export * from './searchResultDto';
+export * from './startingSurahDto';
+export * from './startingSurahDtoRevelationType';

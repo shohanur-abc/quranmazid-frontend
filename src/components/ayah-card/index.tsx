@@ -1,7 +1,5 @@
 "use client";
 
-import * as React from "react";
-import { Copy, Link as LinkIcon, Share2 } from "lucide-react";
 import { AyahActionsMobile } from "./ayah-actions-mobile";
 import { AyahActionsDesktop } from "./ayah-actions-desktop";
 import { AyahArabicText, AyahWord } from "./ayah-arabic-text";
