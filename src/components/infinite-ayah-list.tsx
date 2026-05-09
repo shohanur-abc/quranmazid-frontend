@@ -55,6 +55,7 @@ export function InfiniteAyahList({ globalStart, globalEnd, displayTitle, initial
 
     // Flatten all pages into a single array of items
     const allAyahs = data?.pages.flatMap((page) => page) ?? [];
+    console.log(allAyahs);
 
     const [scrollElement, setScrollElement] = useState<HTMLElement | null>(null);
     const [highlightQuery, setHighlightQuery] = useState<string | undefined>(undefined);
@@ -150,6 +151,7 @@ export function InfiniteAyahList({ globalStart, globalEnd, displayTitle, initial
 
                     return (
                         <li
+                            id={ayah.id}
                             key={virtualItem.key}
                             data-index={virtualItem.index}
                             ref={virtualizer.measureElement}

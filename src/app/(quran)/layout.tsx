@@ -1,4 +1,5 @@
 "use client";
+import { AudioPlayer } from "@/components/audio-player";
 import { LeftSidebar } from "@/components/layout/left-sidebar";
 import { RightSidebar } from "@/components/layout/right-sidebar";
 
@@ -21,6 +22,7 @@ export default function Book({ children }: { children: React.ReactNode; }) {
                     <RightSidebar />
                 </aside>
             </div>
+            <AudioPlayer />
         </div>
     );
 }

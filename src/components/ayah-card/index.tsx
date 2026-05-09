@@ -77,7 +77,7 @@ export function AyahCard({
 
     return (
         <div
-            id={id ?? `ayah-card-${ayahKey}`}
+            // id={id ?? `ayah-card-${ayahKey}`}
             className="overflow-hidden border-b py-6 transition-colors duration-200 relative"
 
         >

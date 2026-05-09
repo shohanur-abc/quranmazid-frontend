@@ -34,8 +34,10 @@ function TooltipContent({
   className,
   sideOffset = 0,
   children,
+  tooltipClassName,
+  viewArrow = false,
   ...props
-}: React.ComponentProps<typeof TooltipPrimitive.Content>) {
+}: React.ComponentProps<typeof TooltipPrimitive.Content> & { tooltipClassName?: string, viewArrow?: boolean }) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
@@ -48,7 +50,8 @@ function TooltipContent({
         {...props}
       >
         {children}
-        {/* <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground" /> */}
+        {viewArrow && <TooltipPrimitive.Arrow className={cn("z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground", tooltipClassName)} />}
+        {/* <TooltipPrimitive.Arrow className={cn("z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground", tooltipClassName)} /> */}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   )

@@ -3,9 +3,10 @@
 import * as React from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { playWordPronunciation } from "@/features/play-word-pronunciation";
 
 export type AyahWord = {
-    id: string | number;
+    id: string;
     text: string;
     tooltip?: React.ReactNode;
     highlighted?: boolean;
@@ -37,7 +38,7 @@ export function AyahArabicText({
                 words.map((word, index) => {
                     if (wordByWord) {
                         return (
-                            <li key={word.id} onClick={word.onClick}>
+                            <li id={word.id} key={word.id} onClick={() => playWordPronunciation(word.id)}>
                                 {word.text}
                                 {word.tooltip && (
                                     <span>{word.tooltip}</span>
@@ -50,7 +51,7 @@ export function AyahArabicText({
                         <React.Fragment key={word.id}>
                             <Tooltip>
                                 <TooltipTrigger asChild>
-                                    <li onClick={word.onClick}>
+                                    <li id={word.id} onClick={() => playWordPronunciation(word.id)}>
                                         {word.text}
                                     </li>
                                 </TooltipTrigger>
