@@ -216,6 +216,10 @@
     @apply bg-primary/10 ring-1 ring-primary/30 rounded-lg;
   }
 
+  [data-word-active="true"] {
+    @apply text-primary rounded-lg;
+  }
+
 [data-radix-scroll-lock] {
   margin-right: 0px !important;
 }

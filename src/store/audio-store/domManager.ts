@@ -12,6 +12,10 @@ export function registerWord(key: string, el: HTMLElement | null) {
     wordMap.set(key, el);
 }
 
+export function getWordRef(key: string) {
+    return wordMap.get(key) ?? null;
+}
+
 export function registerVerse(key: string, el: HTMLElement | null) {
     if (!el) {
         verseMap.delete(key);
