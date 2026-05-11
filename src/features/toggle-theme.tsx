@@ -2,11 +2,11 @@
 
 import { useCallback, useRef, useSyncExternalStore } from "react"
 import { flushSync } from "react-dom"
-import { useTheme } from "next-themes"
 
 import { cn } from "@/lib/utils"
 import { Moon, Sun } from "lucide-react"
 import { Button } from "../components/ui/button"
+import { useUserPreferencesStore } from "@/store/user-preferences.store"
 
 interface ToggleThemeProps extends React.ComponentPropsWithoutRef<"button"> {
 	duration?: number
@@ -14,10 +14,10 @@ interface ToggleThemeProps extends React.ComponentPropsWithoutRef<"button"> {
 
 export const ToggleTheme = ({
 	className,
-	duration = 400,
+	duration = 1000,
 	...props
 }: ToggleThemeProps) => {
-	const { theme, setTheme } = useTheme()
+	const { theme, setTheme } = { theme: useUserPreferencesStore(s => s.theme), setTheme: useUserPreferencesStore(s => s.setTheme) }
 	const buttonRef = useRef<HTMLButtonElement>(null)
 	const mounted = useSyncExternalStore(
 		() => () => { },

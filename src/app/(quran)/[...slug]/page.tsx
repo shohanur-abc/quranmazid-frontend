@@ -29,9 +29,7 @@ export default async function Cached({ params }: { params: Promise<{ slug: strin
     return (
         <main>
             <SurahHeader title={startingSurah?.nameTransliteration ?? 'Surah'} ayahCount={startingSurah?.ayahCount ?? 0} revelationPlace={startingSurah?.revelationType} bismillah={startingAyahNumber == 1} />
-            <Suspense>
-                <Reader allAyahs={ayahs} />
-            </Suspense>
+            <Reader allAyahs={ayahs} />
         </main>
     );
 }

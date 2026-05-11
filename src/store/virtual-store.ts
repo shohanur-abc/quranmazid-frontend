@@ -20,11 +20,10 @@ export const useVirtualStore = create<VirtualStore>((set, get) => ({
     scrollToAyah: (ayahId) => {
         const index = ayahToKeyMap.get(ayahId);
         if (index !== undefined) {
-            get().virtualizer?.scrollToIndex(index, { align: "start", behavior: "smooth" });
+            get().virtualizer?.scrollToIndex(index, { align: "center", behavior: "smooth" });
         }
     },
     virtualAyah: (ayahId) => {
-        console.log("Retrieving virtual Ayah for ID:", ayahId);
         return ayahToRefMap.get(ayahId) || null;
     }
 }));

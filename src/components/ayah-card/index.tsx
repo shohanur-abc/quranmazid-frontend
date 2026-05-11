@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useMemo } from "react";
 import { AyahActionsMobile } from "./ayah-actions-mobile";
 import { AyahActionsDesktop } from "./ayah-actions-desktop";
 import { AyahArabicText, AyahWord } from "./ayah-arabic-text";
@@ -24,7 +25,7 @@ export interface AyahCardProps {
 }
 
 
-export function AyahCard({
+export const AyahCard = memo(function AyahCard({
     id,
     ayahKey,
     arabicText,
@@ -38,7 +39,7 @@ export function AyahCard({
     const selectedTranslations = useUserPreferencesStore((state) => state.translations);
     const [wbwTranslationLang] = useLocalStorage<string>("wbw-translation-lang", "bengali");
 
-    const filteredTranslations = translations.filter((translation) => {
+    const filteredTranslations = useMemo(() => translations.filter((translation) => {
         const languageKey = translation.language === "bn"
             ? "bengali"
             : translation.language === "en"
@@ -46,7 +47,7 @@ export function AyahCard({
                 : null;
 
         return languageKey ? selectedTranslations.includes(languageKey) : true;
-    });
+    }), [translations, selectedTranslations]);
 
     // Add WbW translations to the words
     type WordTranslation = {
@@ -58,7 +59,7 @@ export function AyahCard({
         translations?: WordTranslation[];
     };
 
-    const mappedWords = words?.map((word) => {
+    const mappedWords = useMemo(() => words?.map((word) => {
         const wordWithTranslations = word as AyahWordWithTranslations;
         const wbw = wordWithTranslations.translations?.find((translation) => {
             if (typeof translation.translation_id !== "number") return false;
@@ -73,7 +74,7 @@ export function AyahCard({
             ...word,
             tooltip: wbw?.text ?? word.tooltip,
         };
-    });
+    }), [words, wbwTranslationLang]);
 
     return (
         <div
@@ -115,4 +116,4 @@ export function AyahCard({
             </div>
         </div>
     );
-}
+});

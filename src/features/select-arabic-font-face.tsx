@@ -1,5 +1,5 @@
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useUserPreferencesStore } from "@/store/user-preferences.store";
 
 export const SelectArabicFontFace = () => {
@@ -13,9 +13,11 @@ export const SelectArabicFontFace = () => {
                     <SelectValue placeholder="Select a font face" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="uthmani">Uthmani</SelectItem>
-                    <SelectItem value="amiri">Amiri Quran</SelectItem>
-                    <SelectItem value="cairo">Cairo</SelectItem>
+                    <SelectGroup>
+                        <SelectItem value="uthmani">Uthmani</SelectItem>
+                        <SelectItem value="amiri">Amiri Quran</SelectItem>
+                        <SelectItem value="cairo">Cairo</SelectItem>
+                    </SelectGroup>
                 </SelectContent>
             </Select>
         </div>

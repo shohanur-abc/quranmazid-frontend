@@ -75,9 +75,18 @@ export const initUserPreferencesEffects = () => {
         { fireImmediately: true }
     )
 
+    const unsubTheme = useUserPreferencesStore.subscribe(
+        (state) => state.theme,
+        (theme) => {
+            document.documentElement.setAttribute("data-theme", theme)
+        },
+        { fireImmediately: true }
+    )
+
     return () => {
         unsubArabicFontFace()
         unsubArabicFontSize()
         unsubTranslation()
+        unsubTheme()
     }
 }

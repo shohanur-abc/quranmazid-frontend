@@ -29,7 +29,6 @@ export default async function Book({ children }: { children: React.ReactNode; })
                 <div className="flex-1 w-full justify-center">
                     <Suspense>{children}</Suspense>
                 </div>
-
                 <aside
                     style={{ height: 'var(--sidebar-height)' }}
                     className="hidden @7xl:flex w-80 flex-col border-l border-border/5 shrink-0 sticky top-(--header-height) overflow-y-auto scrollbar-none"

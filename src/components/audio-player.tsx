@@ -300,8 +300,8 @@ function setActiveVerse(
 
     if (raf !== null) cancelAnimationFrame(raf);
 
-    const startTime = performance.now();
-    const MAX_WAIT = 5000;
+    let frames = 0;
+    const MAX_FRAMES = 90;
 
     const waitForElement = () => {
         const el = getEl(idx);
@@ -314,7 +314,8 @@ function setActiveVerse(
             return;
         }
 
-        if (performance.now() - startTime > MAX_WAIT) {
+        frames += 1;
+        if (frames > MAX_FRAMES) {
             raf = null;
             return;
         }
@@ -323,5 +324,4 @@ function setActiveVerse(
     };
 
     raf = requestAnimationFrame(waitForElement);
-    scroll?.(idx);
 }
