@@ -4,7 +4,6 @@ import { SurahHeader } from "@/components/surah-header";
 import { getAyahs } from "@/api/get-ayahs";
 import { resolveSlug } from "@/api/resolve-slug";
 import { cacheLife } from "next/cache";
-import { Suspense } from "react";
 
 
 export default async function Cached({ params }: { params: Promise<{ slug: string[] }> }) {
@@ -14,7 +13,7 @@ export default async function Cached({ params }: { params: Promise<{ slug: strin
     const { slug } = await params;
     if (Number(slug[0])) redirect(`/surah/${slug[0]}`);
 
-    console.log('hello world')
+    console.log("ENTER:", slug.join("/"), new Date().toISOString());
 
     const resolved = await resolveSlug(slug);
 
@@ -27,9 +26,9 @@ export default async function Cached({ params }: { params: Promise<{ slug: strin
     const ayahs = await getAyahs(globalStart, globalEnd);
 
     return (
-        <main>
+        <>
             <SurahHeader title={startingSurah?.nameTransliteration ?? 'Surah'} ayahCount={startingSurah?.ayahCount ?? 0} revelationPlace={startingSurah?.revelationType} bismillah={startingAyahNumber == 1} />
             <Reader allAyahs={ayahs} />
-        </main>
+        </>
     );
 }

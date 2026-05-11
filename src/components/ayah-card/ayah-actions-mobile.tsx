@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Ellipsis } from "lucide-react";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger, } from "@/components/ui/drawer";
 import { ayahActions } from "./actions";
-import { useAudioStore } from "@/store/audio-store/audio-store";
+import { useAudioStore } from "@/features/play-audio/audio-store";
 
 
 

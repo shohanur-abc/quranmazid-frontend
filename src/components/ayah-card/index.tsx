@@ -26,7 +26,6 @@ export interface AyahCardProps {
 
 
 export const AyahCard = memo(function AyahCard({
-    id,
     ayahKey,
     arabicText,
     words,

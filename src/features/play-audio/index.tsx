@@ -3,8 +3,7 @@ import * as Slider from "@radix-ui/react-slider";
 import { MoreHorizontal, Pause, Play, SkipForward, X } from "lucide-react";
 import type { ComponentProps, RefObject } from "react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { formatTime } from "./utils";
-import { useAudioStore } from "@/store/audio-store/audio-store";
+import { useAudioStore } from "@/features/play-audio/audio-store";
 import { useAudioPlayerController } from "./use-audio-player-controller";
 import { cn } from "@/lib/utils";
 
@@ -15,22 +14,7 @@ export const AudioPlayer = () => {
 };
 
 
-export function AudioPlayerView({
-    audioRef,
-    isPlaying,
-    isLoading,
-    currentTime,
-    dragging,
-    duration,
-    surahLabel,
-    ayahLabel,
-    onSliderChange,
-    onSliderCommit,
-    onTogglePlay,
-    onSkipPrev,
-    onSkipNext,
-    onClose,
-}: AudioPlayerViewProps) {
+export function AudioPlayerView({ audioRef, isPlaying, isLoading, currentTime, dragging, duration, surahLabel, ayahLabel, onSliderChange, onSliderCommit, onTogglePlay, onSkipPrev, onSkipNext, onClose, }: AudioPlayerViewProps) {
     return (
         <TooltipProvider delayDuration={100}>
             <div className="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center border-t bg-background px-3">
@@ -102,6 +86,13 @@ const Button = ({ icon: Icon, className, ...props }: { icon: React.ElementType }
         <Icon className="size-[18px]" />
     </button>
 );
+
+
+export function formatTime(seconds: number) {
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s.toString().padStart(2, "0")}`;
+}
 
 
 type AudioPlayerViewProps = {

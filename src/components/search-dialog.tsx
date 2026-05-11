@@ -1,3 +1,5 @@
+// TODO: add a search dialog that allows users to search for ayahs by text in translations (English and Bangla) and navigate to the corresponding verse in the reader with the search term highlighted. This will require an API endpoint for searching ayahs by translation text, and the search dialog should be accessible via a keyboard shortcut (e.g., Cmd+K or Ctrl+K).
+
 "use client";
 
 import * as React from "react";

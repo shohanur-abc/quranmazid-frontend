@@ -1,3 +1,4 @@
+// TODO: add bookmarks feature for user-saved verses
 "use client"
 
 import * as React from "react"

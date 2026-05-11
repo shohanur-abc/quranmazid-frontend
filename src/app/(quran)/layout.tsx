@@ -1,5 +1,5 @@
 
-import { AudioPlayer } from "@/components/audio-player";
+import { AudioPlayer } from "@/features/play-audio";
 import { LeftSidebar } from "@/components/layout/left-sidebar";
 import { RightSidebar } from "@/components/layout/right-sidebar";
 import { SiteHeader } from "@/components/layout/site-header";

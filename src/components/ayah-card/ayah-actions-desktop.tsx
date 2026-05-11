@@ -7,7 +7,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, } from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
 import { ayahActions } from "./actions";
-import { useAudioStore } from "@/store/audio-store/audio-store";
+import { useAudioStore } from "@/features/play-audio/audio-store";
 
 
 type AyahActionsDesktopProps = React.ComponentProps<"div"> & {

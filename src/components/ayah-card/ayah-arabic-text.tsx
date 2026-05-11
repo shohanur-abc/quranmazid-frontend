@@ -3,7 +3,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { playWordPronunciation } from "@/features/play-word-pronunciation";
-import { registerWord } from "@/store/audio-store/domManager";
 
 export type AyahWord = {
     id: string;
@@ -30,7 +29,6 @@ export function AyahArabicText({
                 dir="rtl"
                 className="mb-5 text-right font-arabic leading-loose"
                 style={{ fontSize: "var(--arabic-font-size)" }}
-                data-word-by-word="false"
             >
                 {arabicText ?? words?.map((word) => word.text).join(" ")}
             </p>
@@ -49,7 +47,7 @@ export function AyahArabicText({
         >
             {words?.length ? (
                 words.map((word) => (
-                    <li ref={(el) => registerWord(word.id, el)} id={word.id} key={word.id} onClick={() => playWordPronunciation(word.id)}>
+                    <li id={word.id} key={word.id} onClick={() => playWordPronunciation(word.id)}>
                         {word.text}
                         {word.tooltip && (
                             <span>{word.tooltip}</span>

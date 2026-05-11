@@ -1,3 +1,5 @@
+// NOTE: may be needed in future; currently replaced by virtual-reader.tsx
+
 "use client";
 
 import React, { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -5,25 +7,24 @@ import { useQuery } from "@tanstack/react-query";
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { AyahCard, AyahCardSkeleton } from "@/components/ayah-card";
 import { getAyahs } from "@/api/get-ayahs";
-import { AyahDataDto } from "@/lib/api/model";
-import { ayahToKeyMap, ayahToRefMap, useVirtualStore } from "@/store/virtual-store";
+import { ayahToKeyMap, ayahToRefMap, useVirtualStore } from "@/features/play-audio/virtual-store";
+import { useSearchParams } from "next/navigation";
 
 interface InfiniteAyahListProps {
     globalStart: number;
     globalEnd: number;
     displayTitle: ReactNode;
-    initialAyahs?: AyahDataDto[];
 }
 
 export function InfiniteAyahList({
     globalStart,
     globalEnd,
     displayTitle,
-    initialAyahs = [],
 }: InfiniteAyahListProps) {
     const totalAyahs = globalEnd - globalStart + 1;
     const listRef = useRef<HTMLDivElement>(null);
-    const [highlightQuery, setHighlightQuery] = useState<string | undefined>(undefined);
+    const searchParams = useSearchParams();
+    const highlightQuery = searchParams.get("q") ?? undefined;
 
     const { data: allAyahs = [], isLoading, isError } = useQuery({
         queryKey: ["ayahs", globalStart, globalEnd],
@@ -61,11 +62,7 @@ export function InfiniteAyahList({
     }, [virtualizer, setVirtualizer]);
 
     useEffect(() => {
-        const params = new URLSearchParams(window.location.search);
-        const scrollTo = params.get("scrollTo");
-        const query = params.get("q");
-
-        if (query) setHighlightQuery(query);
+        const scrollTo = searchParams.get("scrollTo");
 
         if (scrollTo && allAyahs.length > 0) {
             const targetIndex = parseInt(scrollTo, 10) - globalStart;
@@ -76,7 +73,7 @@ export function InfiniteAyahList({
                 }, 100);
             }
         }
-    }, [allAyahs.length, globalStart, totalAyahs, virtualizer]);
+    }, [allAyahs.length, globalStart, searchParams, totalAyahs, virtualizer]);
 
     if (isLoading) {
         return (

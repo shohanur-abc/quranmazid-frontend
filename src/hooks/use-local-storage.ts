@@ -42,13 +42,13 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, Dispatch<S
 		};
 
 		// Also listen to Native StorageEvent (cross-tab)
-		const handleNativeStorageChange = (e: StorageEvent) => {
-			if (e.key === key && e.newValue !== null) {
-				try {
-					setStoredValue(JSON.parse(e.newValue));
-				} catch (e) { }
-			}
-		};
+			const handleNativeStorageChange = (e: StorageEvent) => {
+				if (e.key === key && e.newValue !== null) {
+					try {
+						setStoredValue(JSON.parse(e.newValue));
+					} catch { }
+				}
+			};
 
 		if (typeof window !== "undefined") {
 			window.addEventListener('local-storage-update', handleStorageChange);
@@ -63,4 +63,3 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, Dispatch<S
 
 	return [storedValue, setValue];
 }
-

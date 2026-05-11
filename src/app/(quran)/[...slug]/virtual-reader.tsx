@@ -1,7 +1,7 @@
 "use client";
 import { AyahCard, AyahCardSkeleton } from '@/components/ayah-card';
 import { AyahDataDto } from '@/lib/api/model';
-import { ayahToKeyMap, ayahToRefMap, useVirtualStore } from '@/store/virtual-store';
+import { ayahToKeyMap, ayahToRefMap, useVirtualStore } from '@/features/play-audio/virtual-store';
 import { VirtualItem, Virtualizer, useWindowVirtualizer } from '@tanstack/react-virtual';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 

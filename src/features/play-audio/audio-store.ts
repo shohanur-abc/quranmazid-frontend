@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { QuranAudioData } from "./types";
-import { fetchSurahAudio } from "./surahAudio";
+import { fetchSurahAudio } from "./audio-api";
 
 type State = {
     audioData: QuranAudioData | null;

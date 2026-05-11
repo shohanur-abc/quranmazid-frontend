@@ -1,5 +1,4 @@
 import { InfiniteAyahList } from '@/components/infinite-ayah-list';
-import { getAyahs } from '../../../api/get-ayahs';
 import { resolveSlug } from '@/api/resolve-slug';
 import { redirect } from 'next/navigation';
 import { SurahHeader } from '@/components/surah-header';
@@ -25,17 +24,11 @@ export default async function DynamicRoute({ params }: { params: Promise<{ slug:
 
     const displayTitle = <SurahHeader title={startingSurah?.nameTransliteration ?? 'Surah'} ayahCount={startingSurah?.ayahCount ?? 0} revelationPlace={startingSurah?.revelationType} bismillah={startingAyahNumber == 1} />;
 
-    const initialEnd = Math.min(globalStart + 9, globalEnd);
-    const initialAyahs = await getAyahs(globalStart, initialEnd);
-
     return (
         <InfiniteAyahList
             globalStart={globalStart}
             globalEnd={globalEnd}
             displayTitle={displayTitle}
-            initialAyahs={initialAyahs}
         />
     );
 }
-
-
