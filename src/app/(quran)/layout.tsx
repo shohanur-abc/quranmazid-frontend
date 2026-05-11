@@ -12,10 +12,6 @@ export default async function Book({ children }: { children: React.ReactNode; })
 
     return (
         <div className="flex flex-col min-h-screen">
-            <Suspense fallback={<div style={{ height: "var(--header-height)" }} />}>
-                <SiteHeader style={{ height: "var(--header-height)" }} />
-            </Suspense>
-
             <div className="flex flex-1">
                 <aside
                     style={{ height: 'var(--sidebar-height)' }}

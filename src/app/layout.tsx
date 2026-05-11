@@ -5,6 +5,8 @@ import { Provider } from "./provider";
 import localFont from 'next/font/local'
 import { cn } from "@/lib/utils";
 import { getBaseUrl, isPreviewDeployment, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
+import { SiteHeader } from "@/components/layout/site-header";
+import { Suspense } from "react";
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 
@@ -33,7 +35,9 @@ export default function RootLayout({
             <body className="@container scrollbar-thumb-primary/20 " suppressHydrationWarning>
                 <Provider>
                     <div className="min-h-screen bg-background">
-                        {/* <SiteHeader /> */}
+                        <Suspense fallback={<div style={{ height: "var(--header-height)" }} />}>
+                            <SiteHeader style={{ height: "var(--header-height)" }} />
+                        </Suspense>
                         {children}
                     </div>
                 </Provider>

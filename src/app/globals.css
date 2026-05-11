@@ -184,7 +184,7 @@
   } */
   html {
     @apply font-sans bg-background text-foreground overflow-x-hidden;
-    scrollbar-gutter: stable;
+    /* scrollbar-gutter: stable; */
 
   }
 

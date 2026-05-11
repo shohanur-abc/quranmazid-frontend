@@ -1,3 +1,4 @@
+// NOTE:  may be needed in future
 import { InfiniteAyahList } from '@/components/infinite-ayah-list';
 import { resolveSlug } from '@/api/resolve-slug';
 import { redirect } from 'next/navigation';
