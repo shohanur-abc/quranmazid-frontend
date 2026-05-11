@@ -10,6 +10,7 @@ type UserPreferencesState = {
     translationFontSize: number
     tafsirs: string[]
     showWordByWord: boolean
+    theme: "light" | "dark" | "system"
 
     setArabicFontFace: (fontFace: ArabicFontFace) => void
     setTranslations: (translations: TranslationType[]) => void
@@ -17,6 +18,7 @@ type UserPreferencesState = {
     setTranslationFontSize: (size: number) => void
     setTafsirs: (tafsirs: string[]) => void
     setShowWordByWord: (show: boolean) => void
+    setTheme: (theme: "light" | "dark" | "system") => void
 }
 
 export const useUserPreferencesStore = create<UserPreferencesState>()(
@@ -29,6 +31,7 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
                 translationFontSize: 14,
                 tafsirs: [],
                 showWordByWord: false,
+                theme: "system",
 
                 setArabicFontFace: (fontFace) => set({ arabicFontFace: fontFace }),
                 setTranslations: (translations) => set({ translations }),
@@ -36,6 +39,7 @@ export const useUserPreferencesStore = create<UserPreferencesState>()(
                 setTranslationFontSize: (size) => set({ translationFontSize: size }),
                 setTafsirs: (tafsirs) => set({ tafsirs }),
                 setShowWordByWord: (show) => set({ showWordByWord: show }),
+                setTheme: (theme) => set({ theme }),
             }),
             {
                 name: "user-preferences",

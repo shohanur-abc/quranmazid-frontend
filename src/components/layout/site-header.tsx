@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { ToggleTheme } from "@/features/toggle-theme";
 import { SearchDialog } from "@/components/search-dialog";
 
-export function SiteHeader() {
+export function SiteHeader(props: React.HTMLAttributes<HTMLElement>) {
     const [leftOpen, setLeftOpen] = useState(false);
     const [rightOpen, setRightOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
@@ -20,8 +20,8 @@ export function SiteHeader() {
 
     return (
         <div className="border-b bg-background/80 sticky top-0 left-0 right-0 z-50 backdrop-blur">
-            <header className={cn(
-                "flex h-15 shrink-0 items-center justify-between px-4 @3xl:px-6 ",
+            <header  {...props} className={cn(
+                "flex shrink-0 items-center justify-between px-4 @3xl:px-6 ",
                 pathname === "/" && "max-w-7xl mx-auto w-full"
             )}>
                 <div className="flex items-center gap-4">

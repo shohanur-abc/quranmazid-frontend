@@ -1,13 +1,15 @@
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { useUserPreferencesStore } from "@/store/user-preferences.store";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export const TranslationFontSizeSlider = () => {
-    const translationFontSize = useUserPreferencesStore((state) => state.translationFontSize);
     const setTranslationFontSize = useUserPreferencesStore((state) => state.setTranslationFontSize);
-    const [value, setValue] = useState(translationFontSize);
+    const [value, setValue] = useState(0);
 
+    useEffect(() => {
+        setValue(useUserPreferencesStore.getState().translationFontSize); // eslint-disable-line react-hooks/set-state-in-effect
+    }, []);
 
     return (
         <div className="space-y-4">

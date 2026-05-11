@@ -78,7 +78,7 @@ export function AyahCard({
     return (
         <div
             // id={id ?? `ayah-card-${ayahKey}`}
-            className="overflow-hidden border-b py-6 transition-colors duration-200 relative"
+            className="overflow-hidden border-b py-10 px-8 transition-colors duration-200 relative"
 
         >
             <div className="flex items-center justify-between">
@@ -86,12 +86,22 @@ export function AyahCard({
                     {ayahKey}
                 </p>
 
-                {mobileActions && (<AyahActionsMobile className="@3xl:hidden flex items-center gap-3" />)}
+                {mobileActions && (
+                    <AyahActionsMobile
+                        verseKey={ayahKey}
+                        className="@3xl:hidden flex items-center gap-3"
+                    />
+                )}
             </div>
 
             <div className="grid grid-cols-1 gap-7 pt-3 @3xl:grid-cols-[auto_1fr]">
 
-                {desktopActions && (<AyahActionsDesktop className="@max-3xl:hidden flex flex-col items-center gap-2" />)}
+                {desktopActions && (
+                    <AyahActionsDesktop
+                        verseKey={ayahKey}
+                        className="@max-3xl:hidden flex flex-col items-center gap-2"
+                    />
+                )}
 
                 <div >
                     <AyahArabicText

@@ -7,17 +7,31 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, } from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
 import { ayahActions } from "./actions";
+import { useAudioStore } from "@/store/audio-store/audio-store";
 
 
-export function AyahActionsDesktop(props: React.ComponentProps<"div">) {
+type AyahActionsDesktopProps = React.ComponentProps<"div"> & {
+    verseKey: string;
+};
+
+export function AyahActionsDesktop({ verseKey, ...props }: AyahActionsDesktopProps) {
+    const requestPlay = useAudioStore((state) => state.requestPlay);
+    const isLoading = useAudioStore((state) => state.isLoading);
+    // console.log("verseKey", verseKey);
+    const handleAction = (id: string) => {
+        if (id === "play") {
+            requestPlay(verseKey);
+        }
+    };
+
     return (
         <div {...props}>
             {ayahActions.filter(action => !action.hidden).map((action) => (
                 <RailIconButton
                     key={action.label}
                     label={action.label}
-                    onClick={action.onClick}
-                    disabled={action.disabled}
+                    onClick={() => handleAction(action.id)}
+                    disabled={action.disabled || (action.id === "play" && isLoading)}
                 >
                     {action.icon}
                 </RailIconButton>
@@ -43,8 +57,8 @@ export function AyahActionsDesktop(props: React.ComponentProps<"div">) {
                     {ayahActions.filter(action => action.hidden).map((action) => (
                         <DropdownMenuItem
                             key={action.label}
-                            onClick={action.onClick}
-                            disabled={action.disabled}
+                            onClick={() => handleAction(action.id)}
+                            disabled={action.disabled || (action.id === "play" && isLoading)}
                             className="flex cursor-pointer items-center gap-3 px-4 py-2 hover:rounded-none"
                         >
                             <span className="shrink-0">{action.icon}</span>

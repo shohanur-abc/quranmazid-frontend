@@ -5,10 +5,24 @@ import { Button } from "@/components/ui/button";
 import { Ellipsis } from "lucide-react";
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger, } from "@/components/ui/drawer";
 import { ayahActions } from "./actions";
+import { useAudioStore } from "@/store/audio-store/audio-store";
 
 
 
-export function AyahActionsMobile({ ...props }: React.ComponentProps<"div">) {
+type AyahActionsMobileProps = React.ComponentProps<"div"> & {
+    verseKey: string;
+};
+
+export function AyahActionsMobile({ verseKey, ...props }: AyahActionsMobileProps) {
+    const requestPlay = useAudioStore((state) => state.requestPlay);
+    const isLoading = useAudioStore((state) => state.isLoading);
+
+    const handleAction = (id: string) => {
+        if (id === "play") {
+            requestPlay(verseKey);
+        }
+    };
+
     return (
         <div {...props} >
             <Drawer>
@@ -28,8 +42,8 @@ export function AyahActionsMobile({ ...props }: React.ComponentProps<"div">) {
                             <Button
                                 key={action.label}
                                 variant="ghost"
-                                onClick={action.onClick}
-                                disabled={action.disabled}
+                                onClick={() => handleAction(action.id)}
+                                disabled={action.disabled || (action.id === "play" && isLoading)}
                                 className="flex w-full items-center justify-start gap-4 rounded-none px-4 py-2 hover:bg-transparent "
                             >
                                 <span className="shrink-0">{action.icon}</span>

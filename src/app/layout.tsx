@@ -3,7 +3,7 @@ import { Amiri, Cairo, Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { Provider } from "./provider";
 import localFont from 'next/font/local'
-import { cn } from "@/lib/utils"; import { SiteHeader } from "@/components/layout/site-header";
+import { cn } from "@/lib/utils";
 import { getBaseUrl, isPreviewDeployment, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -17,12 +17,23 @@ export default function RootLayout({
         <html
             lang="en"
             suppressHydrationWarning
-            className={cn("h-full scrollbar-thin scrollbar-thumb-primary/10 scrollbar-track-transparent", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable, uthmani.variable, amiri.variable, cairo.variable)}
+            className={cn("scrollbar-thin scrollbar-track-transparent scrollbar-thumb-primary", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable, uthmani.variable, amiri.variable, cairo.variable)}
         >
-            <body className="@container min-h-full">
+            <head>
+                <script dangerouslySetInnerHTML={{
+                    __html: `
+                        (function() {
+                            try {
+                            const prefs = JSON.parse(localStorage.getItem('user-preferences') || '{}');
+                            const theme = prefs?.state?.theme || 'light';
+                            document.documentElement.setAttribute('data-theme', theme);
+                            } catch(e) {}
+                        })()`}} />
+            </head>
+            <body className="@container scrollbar-thumb-primary/20 " suppressHydrationWarning>
                 <Provider>
-                    <div className=" h-full bg-background">
-                        <SiteHeader />
+                    <div className="min-h-screen bg-background">
+                        {/* <SiteHeader /> */}
                         {children}
                     </div>
                 </Provider>

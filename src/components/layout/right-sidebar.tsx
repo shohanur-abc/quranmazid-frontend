@@ -1,6 +1,5 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { BookOpen, Type } from "lucide-react";
@@ -17,23 +16,8 @@ import { SelectWordByWordLanguage } from "@/features/select-word-by-word-languag
 import { EnableWordByWordView } from "@/features/enable-word-by-word-view";
 
 export function RightSidebar({ }: { isMobile?: boolean } = {}) {
-    const [mounted, setMounted] = useState(false);
     const [showTajweed, setShowTajweed] = useLocalStorage<boolean>("show-tajweed", false);
 
-    useEffect(() => {
-        setTimeout(() => setMounted(true), 0);
-    }, []);
-
-    // Don't render content until mounted to prevent hydration mismatches
-    if (!mounted) {
-        return (
-            <div className="flex h-full flex-col bg-background text-foreground border-l animate-pulse">
-                <div className="p-4">
-                    <div className="h-10 bg-muted rounded-full w-full"></div>
-                </div>
-            </div>
-        );
-    }
 
     return (
         <div className="flex h-full flex-col bg-background text-foreground border-l">

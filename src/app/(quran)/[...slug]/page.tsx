@@ -1,19 +1,20 @@
-import { InfiniteAyahList } from '@/components/infinite-ayah-list';
-import { getAyahs } from '../../../api/get-ayahs';
-import { resolveSlug } from '@/api/resolve-slug';
-import { redirect } from 'next/navigation';
-import { SurahHeader } from '@/components/surah-header';
+import { redirect } from "next/navigation";
+import { Reader } from "./virtual-reader";
+import { SurahHeader } from "@/components/surah-header";
+import { getAyahs } from "@/api/get-ayahs";
+import { resolveSlug } from "@/api/resolve-slug";
+import { cacheLife } from "next/cache";
+import { Suspense } from "react";
 
-export const dynamic = 'force-static';
-export const dynamicParams = false;
 
+export default async function Cached({ params }: { params: Promise<{ slug: string[] }> }) {
+    "use cache";
+    cacheLife('max')
 
-export { generateMetadata } from './metadata';
-export { generateStaticParams } from './ssg';
-
-export default async function DynamicRoute({ params }: { params: Promise<{ slug: string[] }> }) {
     const { slug } = await params;
     if (Number(slug[0])) redirect(`/surah/${slug[0]}`);
+
+    console.log('hello world')
 
     const resolved = await resolveSlug(slug);
 
@@ -23,20 +24,14 @@ export default async function DynamicRoute({ params }: { params: Promise<{ slug:
 
     const { globalStart, globalEnd, startingSurah, startingAyahNumber } = resolved;
 
-    console.log(startingAyahNumber);
-    const displayTitle = <SurahHeader title={startingSurah?.nameTransliteration ?? 'Surah'} ayahCount={startingSurah?.ayahCount ?? 0} revelationPlace={startingSurah?.revelationType} bismillah={startingAyahNumber == 1} />;
-
-    const initialEnd = Math.min(globalStart + 9, globalEnd);
-    const initialAyahs = await getAyahs(globalStart, initialEnd);
+    const ayahs = await getAyahs(globalStart, globalEnd);
 
     return (
-        <InfiniteAyahList
-            globalStart={globalStart}
-            globalEnd={globalEnd}
-            displayTitle={displayTitle}
-            initialAyahs={initialAyahs}
-        />
+        <main>
+            <SurahHeader title={startingSurah?.nameTransliteration ?? 'Surah'} ayahCount={startingSurah?.ayahCount ?? 0} revelationPlace={startingSurah?.revelationType} bismillah={startingAyahNumber == 1} />
+            <Suspense>
+                <Reader allAyahs={ayahs} />
+            </Suspense>
+        </main>
     );
 }
-
-

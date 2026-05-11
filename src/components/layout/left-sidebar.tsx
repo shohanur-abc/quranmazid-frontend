@@ -130,7 +130,7 @@ export function LeftSidebar() {
 
 const TabsContent = ({ value, className, children, scrollKey }: { value: string; className?: string; children: React.ReactNode; scrollKey: string }): React.ReactNode => {
     return (
-        <PersistentScrollWrapper scrollKey={scrollKey} className="flex-1 scrollbar-thin overflow-y-auto">
+        <PersistentScrollWrapper scrollKey={scrollKey} className="flex-1 scrollbar-thin scrollbar-thumb-primary/20 overflow-y-auto" >
             <$TabsContent value={value} className={cn("flex flex-col gap-2 p-4 pt-0 m-0", className)}>
                 {children}
             </$TabsContent>

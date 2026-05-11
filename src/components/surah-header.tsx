@@ -27,7 +27,7 @@ export function SurahHeader({
                         alt={revelationPlace}
                         width={349}
                         height={236}
-                        className="dark:invert"
+                        className="data-[theme=dark]:invert"
                         priority
                     />
                 </div>
@@ -49,7 +49,7 @@ export function SurahHeader({
                     alt="Bismillah"
                     width={220}
                     height={45}
-                    className="mx-auto opacity-50 dark:invert max-md:max-w-[40cqw] md:justify-self-end"
+                    className="mx-auto opacity-50 data-[theme=dark]:invert max-md:max-w-[40cqw] md:justify-self-end"
                 />
             ) : <div />}
         </header>
