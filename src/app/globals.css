@@ -183,7 +183,7 @@
     @apply;
   } */
   html {
-    @apply font-sans bg-background text-foreground overflow-x-hidden;
+    @apply font-sans bg-background text-foreground;
     /* scrollbar-gutter: stable; */
 
   }
@@ -219,7 +219,3 @@
   [data-word-active="true"] {
     @apply text-primary rounded-lg;
   }
-
-[data-radix-scroll-lock] {
-  margin-right: 0px !important;
-}

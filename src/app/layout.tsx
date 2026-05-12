@@ -32,9 +32,9 @@ export default function RootLayout({
                             } catch(e) {}
                         })()`}} />
             </head>
-            <body className="@container scrollbar-thumb-primary/20 " suppressHydrationWarning>
+            <body className="scrollbar-thumb-primary/20 " suppressHydrationWarning>
                 <Provider>
-                    <div className="min-h-screen bg-background">
+                    <div className="@container  min-h-screen bg-background">
                         <Suspense fallback={<div style={{ height: "var(--header-height)" }} />}>
                             <SiteHeader style={{ height: "var(--header-height)" }} />
                         </Suspense>
