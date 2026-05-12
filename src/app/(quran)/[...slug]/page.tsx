@@ -25,7 +25,7 @@ async function CachedContent({ resolved }: { resolved: ResolvedSlug }) {
     "use cache";
     cacheLife("max");
 
-    console.log("ENTER:", resolved?.routeType, new Date().toISOString());
+    console.log("ENTER:", `${resolved?.globalStart}-${resolved?.globalEnd} ayahs`, new Date().toISOString());
 
 
     if (!resolved) {

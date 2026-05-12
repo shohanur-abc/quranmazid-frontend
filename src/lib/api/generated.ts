@@ -8,11 +8,13 @@
 import type {
   AyahDataDto,
   GetAyahsParams,
+  GetSurahAudioParams,
   HomeDataDto,
   ResolveSlugParams,
   ResolvedSlugDto,
   SearchAyahsParams,
-  SearchResultDto
+  SearchResultDto,
+  SurahAudioDto
 } from './model';
 
 import { customInstance } from './http-client';
@@ -77,9 +79,23 @@ const searchAyahs = (
       );
     }
 
-return {getHello,getHomeData,resolveSlug,getAyahs,searchAyahs}};
+/**
+ * @summary Get surah audio timings for a recitation
+ */
+const getSurahAudio = (
+    params: GetSurahAudioParams,
+ ) => {
+      return customInstance<SurahAudioDto>(
+      {url: `/ayahs/audio`, method: 'GET',
+        params
+    },
+      );
+    }
+
+return {getHello,getHomeData,resolveSlug,getAyahs,searchAyahs,getSurahAudio}};
 export type GetHelloResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['getHello']>>>
 export type GetHomeDataResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['getHomeData']>>>
 export type ResolveSlugResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['resolveSlug']>>>
 export type GetAyahsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['getAyahs']>>>
 export type SearchAyahsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['searchAyahs']>>>
+export type GetSurahAudioResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getQuranMazidAPI>['getSurahAudio']>>>

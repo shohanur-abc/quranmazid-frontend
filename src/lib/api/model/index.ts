@@ -6,11 +6,13 @@
  * OpenAPI spec version: 1.0
  */
 
+export * from './audioVerseTimingDto';
 export * from './ayahDataDto';
 export * from './ayahTranslationDto';
 export * from './ayahTranslationDtoLanguage';
 export * from './ayahWordDto';
 export * from './getAyahsParams';
+export * from './getSurahAudioParams';
 export * from './homeDataDto';
 export * from './homeJuzItemDto';
 export * from './homeListItemDto';
@@ -22,3 +24,4 @@ export * from './searchAyahsParams';
 export * from './searchResultDto';
 export * from './startingSurahDto';
 export * from './startingSurahDtoRevelationType';
+export * from './surahAudioDto';
