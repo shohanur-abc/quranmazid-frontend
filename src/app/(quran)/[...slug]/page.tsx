@@ -4,36 +4,29 @@ import { SurahHeader } from "@/components/surah-header";
 import { getAyahs } from "@/api/get-ayahs";
 import { resolveSlug } from "@/api/resolve-slug";
 import { cacheLife } from "next/cache";
+import { validateRange, withTiming } from "@/lib/utils";
+import NotFound from "@/app/not-found";
+import { toast } from "sonner";
 
 
-
-type ResolvedSlug = Awaited<ReturnType<typeof resolveSlug>>;
-
+// TODO: Refactor caching strategy to be component-scoped instead of route-level
 export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {
-    const { slug } = await params;
-
-    if (Number(slug[0])) redirect(`/surah/${slug[0]}`);
-    const resolved = await resolveSlug(slug);
-    if (!resolved) {
-        return <div className="p-8 text-center text-xl">Invalid Route or Data not found</div>;
-    }
-    return <CachedContent resolved={resolved} />;
-}
-
-
-async function CachedContent({ resolved }: { resolved: ResolvedSlug }) {
-    "use cache";
+    "use cache: remote";
     cacheLife("max");
 
-    console.log("ENTER:", `${resolved?.globalStart}-${resolved?.globalEnd} ayahs`, new Date().toISOString());
+    const { slug } = await params;
+    const [type, value] = slug;
 
+    validateRange(type, value);
 
+    if (Number(slug[0])) redirect(`/surah/${slug[0]}`);
+    const resolved = await withTiming(`resolveSlug(${slug.join('/')})`, () => resolveSlug(slug));
     if (!resolved) {
-        return <div className="p-8 text-center text-xl">Invalid Route or Data not found</div>;
+        return toast.error("Invalid route or data not found") || <NotFound />;
     }
 
     const { globalStart, globalEnd, startingSurah, startingAyahNumber } = resolved;
-    const ayahs = await getAyahs(globalStart, globalEnd);
+    const ayahs = await withTiming(`getAyahs(${globalStart}, ${globalEnd})`, () => getAyahs(globalStart, globalEnd));
 
     return (
         <>
@@ -47,3 +40,4 @@ async function CachedContent({ resolved }: { resolved: ResolvedSlug }) {
         </>
     );
 }
+

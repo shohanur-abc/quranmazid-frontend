@@ -7,7 +7,7 @@ import { Suspense } from "react";
 
 
 export default async function Home() {
-    "use cache";
+    "use cache: remote";
     cacheLife('max')
 
     const data = await getHomePageData();
