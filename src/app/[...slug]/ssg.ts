@@ -1,8 +1,8 @@
 import { VIEWS } from '@/constants/views';
-import quranMetadata from '../../../../public/metadata.json';
+import quranMetadata from '../../../public/metadata.json';
 import { TYPE_INDEX_KEYS } from '@/constants/type-index-keys';
 
-// NOTE: generateStaticParams won't work if cache components are enabled
+// NOTE: generateStaticParams won't work if cache components are enabled and no need to use it since we are using cache components
 export function generateStaticParams(): { slug: string[] }[] {
     const params: { slug: string[] }[] = [];
 

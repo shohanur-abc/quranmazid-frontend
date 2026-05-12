@@ -17,9 +17,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string[
     const { slug } = await params;
     const [type, value] = slug;
 
+    if (Number(slug[0])) redirect(`/surah/${slug[0]}`);
+
     validateRange(type, value);
 
-    if (Number(slug[0])) redirect(`/surah/${slug[0]}`);
     const resolved = await withTiming(`resolveSlug(${slug.join('/')})`, () => resolveSlug(slug));
     if (!resolved) {
         return toast.error("Invalid route or data not found") || <NotFound />;

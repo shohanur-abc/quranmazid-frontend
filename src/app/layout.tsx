@@ -30,14 +30,12 @@ export default function RootLayout({
                             const theme = prefs?.state?.theme || 'light';
                             document.documentElement.setAttribute('data-theme', theme);
                             } catch(e) {}
-                        })()`}} />
+                        })()`}}
+                />
             </head>
             <body className="scrollbar-thumb-primary/20 " suppressHydrationWarning>
                 <Provider>
                     <div className="@container  min-h-screen bg-background">
-                        <Suspense fallback={<div style={{ height: "var(--header-height)" }} />}>
-                            <SiteHeader style={{ height: "var(--header-height)" }} />
-                        </Suspense>
                         {children}
                     </div>
                 </Provider>

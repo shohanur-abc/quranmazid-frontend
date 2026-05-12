@@ -22,7 +22,8 @@ export function SiteHeader(props: React.HTMLAttributes<HTMLElement>) {
         <div className="border-b bg-background/80 sticky top-0 left-0 right-0 z-50 backdrop-blur">
             <header  {...props} className={cn(
                 "flex shrink-0 items-center justify-between px-4 @3xl:px-6 ",
-                pathname === "/" && "max-w-7xl mx-auto w-full"
+                pathname === "/" && "max-w-7xl mx-auto w-full",
+                "h-(--header-height)"
             )}>
                 <div className="flex items-center gap-4">
                     <Sheet open={leftOpen} onOpenChange={setLeftOpen}>

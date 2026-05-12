@@ -116,7 +116,7 @@
     oklch(0.92 0.02 145) 100%
   );
 
-  --header-height: 4rem;
+  --header-height: 60px;
   --sidebar-height: calc(100vh - var(--header-height));
 
     --removed-body-scroll-bar-size: 0px !important;
