@@ -6,6 +6,7 @@ import { cacheLife } from "next/cache";
 import { validateRange, withTiming } from "@/lib/utils";
 import NotFound from "@/app/not-found";
 import { toast } from "sonner";
+import { Suspense } from "react";
 
 
 // TODO: Refactor caching strategy to be component-scoped instead of route-level
@@ -33,13 +34,15 @@ export default async function Page({
 
     return (
         <>
-            <SurahHeader
-                title={startingSurah?.nameTransliteration ?? 'Surah'}
-                ayahCount={startingSurah?.ayahCount ?? 0}
-                revelationPlace={startingSurah?.revelationType}
-                bismillah={startingAyahNumber == 1}
-            />
-            <Reader allAyahs={ayahs} />
+            <Suspense>
+                <SurahHeader
+                    title={startingSurah?.nameTransliteration ?? 'Surah'}
+                    ayahCount={startingSurah?.ayahCount ?? 0}
+                    revelationPlace={startingSurah?.revelationType}
+                    bismillah={startingAyahNumber == 1}
+                />
+                <Reader allAyahs={ayahs} />
+            </Suspense>
         </>
     );
 }
