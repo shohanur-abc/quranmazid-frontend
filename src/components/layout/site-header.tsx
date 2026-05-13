@@ -28,23 +28,23 @@ export function SiteHeader(props: React.HTMLAttributes<HTMLElement>) {
                 <div className="flex items-center gap-4">
                     <Sheet open={leftOpen} onOpenChange={setLeftOpen}>
                         <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon" className="@3xl:hidden">
-                                <Menu className="h-5 w-5" />
+                            <Button variant="ghost" size="icon" className="@3xl:hidden bg-primary/10 hover:bg-primary/20 rounded-full">
+                                <Menu className="h-5 w-5 text-primary" />
                                 <span className="sr-only">Toggle navigation menu</span>
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="left" className="w-[300px] @3xl:w-100 p-0 border-r-border/r bg-background">
+                        <SheetContent side="left" className="data-[side=left]:w-full md:data-[side=left]:w-[340px] p-0 border-r-border/r bg-background">
                             <LeftSidebar />
                         </SheetContent>
                     </Sheet>
                     <Link href="/" className="select-none space-y-[2px] text-left">
                         <p className="text-dark text-base mt-[2px] font-sans @3xl:text-xl font-bold leading-none">Quran Mazid</p>
-                        <p className="w-max text-[10px] tracking-tight">Read, Study, and Learn The Quran</p>
+                        <p className="w-max text-[10px] tracking-tight hidden @3xl:block">Read, Study, and Learn The Quran</p>
                     </Link>
                 </div>
                 <div className="flex items-center gap-6">
-                    <Button variant="ghost" size="icon" onClick={() => setSearchOpen(true)} className="rounded-full bg-foreground/5 hover:bg-foreground/10 text-muted-foreground">
-                        <Search className="h-4 w-4" />
+                    <Button variant="ghost" size="icon" onClick={() => setSearchOpen(true)} className="rounded-full bg-primary/10 hover:bg-primary/20">
+                        <Search className="h-4 w-4 text-primary" />
                         <span className="sr-only">Search</span>
                     </Button>
                     <SearchDialog open={searchOpen} setOpen={setSearchOpen} />
@@ -55,12 +55,12 @@ export function SiteHeader(props: React.HTMLAttributes<HTMLElement>) {
 
                     <Sheet open={rightOpen} onOpenChange={setRightOpen}>
                         <SheetTrigger asChild>
-                            <Button variant="ghost" size="icon" className="@7xl:hidden ml-2 rounded-full border border-border/10">
-                                <Settings2 className="h-5 w-5" />
+                            <Button variant="ghost" size="icon" className="@7xl:hidden ml-2 rounded-full border border-border/10 bg-primary/10 hover:bg-primary/20">
+                                <Settings2 className="h-5 w-5 text-primary" />
                                 <span className="sr-only">Toggle settings panel</span>
                             </Button>
                         </SheetTrigger>
-                        <SheetContent side="right" className="w-[300px] @3xl:w-100 p-0 border-l-border/l bg-background">
+                        <SheetContent side="right" className="data-[side=right]:w-full md:data-[side=right]:w-[340px] p-0 border-l-border/l bg-background">
                             <RightSidebar isMobile />
                         </SheetContent>
                     </Sheet>

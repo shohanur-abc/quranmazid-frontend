@@ -79,11 +79,12 @@ export const ToggleTheme = ({
 			type="button"
 			ref={buttonRef}
 			onClick={toggleTheme}
-			className={cn(className)}
-			variant='secondary'
+			className={cn('[&_svg]:text-primary bg-primary/10 hover:bg-primary/20', className)}
+			variant='ghost'
 			size='icon'
 			suppressHydrationWarning
 			{...props}
+
 		>
 			{mounted ? (isDark ? <Sun /> : <Moon />) : <Moon />}
 			<span className="sr-only">Toggle theme</span>
