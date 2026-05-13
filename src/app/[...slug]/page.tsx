@@ -7,6 +7,7 @@ import NotFound from "@/app/not-found";
 import { toast } from "sonner";
 import { Suspense } from "react";
 import { getResolvedSlug } from "./slug-metadata";
+import { redirect } from "next/navigation";
 
 
 // TODO: Refactor caching strategy to be component-scoped instead of route-level
@@ -21,6 +22,8 @@ export default async function Page({
 
     const { slug } = await params;
     const [type, value] = slug;
+    
+    Number(type) && redirect(`surah/${type}`);  // eslint-disable-line @typescript-eslint/no-unused-expressions
 
     validateRange(type, value);
 
