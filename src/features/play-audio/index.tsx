@@ -38,7 +38,7 @@ export function AudioPlayerView({ audioRef, isPlaying, isLoading, currentTime, d
                             <TooltipTrigger asChild>
                                 <Slider.Thumb className="block size-3 rounded-full bg-primary" />
                             </TooltipTrigger>
-                            <TooltipContent className="bg-primary text-primary-foreground">
+                            <TooltipContent viewArrow className="bg-primary text-primary-foreground">
                                 <p>{formatTime(currentTime / 1000)}</p>
                             </TooltipContent>
                         </Tooltip>

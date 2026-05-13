@@ -106,7 +106,7 @@ export const AyahCard = memo(function AyahCard({
                 <div >
                     <AyahArabicText
                         words={mappedWords || words}
-                        arabicText={arabicText}
+                        // arabicText={arabicText}
                         wordByWord={showWordByWord}
                     />
 

@@ -23,17 +23,17 @@ export function AyahArabicText({
     arabicText,
     wordByWord = false,
 }: AyahArabicTextProps) {
-    if (!wordByWord) {
-        return (
-            <p
-                dir="rtl"
-                className="mb-5 text-right font-arabic leading-loose"
-                style={{ fontSize: "var(--arabic-font-size)" }}
-            >
-                {arabicText ?? words?.map((word) => word.text).join(" ")}
-            </p>
-        );
-    }
+    // if (!wordByWord) {
+    //     return (
+    //         <p
+    //             dir="rtl"
+    //             className="mb-5 text-right font-arabic leading-loose"
+    //             style={{ fontSize: "var(--arabic-font-size)" }}
+    //         >
+    //             {arabicText ?? words?.map((word) => word.text).join(" ")}
+    //         </p>
+    //     );
+    // }
 
     return (
         <ul
@@ -49,7 +49,7 @@ export function AyahArabicText({
                 words.map((word) => (
                     <li id={word.id} key={word.id} onClick={() => playWordPronunciation(word.id)}>
                         {word.text}
-                        {word.tooltip && (
+                        {word.tooltip && wordByWord && (
                             <span>{word.tooltip}</span>
                         )}
                     </li>

@@ -27,8 +27,9 @@ export function AyahActionsMobile({ verseKey, ...props }: AyahActionsMobileProps
         <div {...props} >
             <Drawer>
                 <DrawerTrigger asChild>
-                    <Button variant="ghost" size="icon" >
+                    <Button variant="ghost" size="icon" aria-label="Open ayah actions">
                         <Ellipsis className="size-5" strokeWidth={2.5} />
+                        <span className="sr-only">Open ayah actions</span>
                     </Button>
                 </DrawerTrigger>
                 <DrawerContent>
