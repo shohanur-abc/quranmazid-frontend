@@ -65,11 +65,11 @@ export function SearchDialog({
     const onSelect = (result: SearchResultDto) => {
         setOpen(false);
         // Add scrollTo and q params to the URL for virtual list scrolling and text highlighting
-        router.push(`/${result.surahNumber}?scrollTo=${result.globalIndex}&q=${encodeURIComponent(query)}`);
+        router.push(`/surah/${result.surahNumber}?scrollTo=${result.surahNumber}:${result.ayahNumber}&q=${encodeURIComponent(query)}`);
     };
 
     return (
-        <CommandDialog open={open} onOpenChange={setOpen} title="Search Ayahs" description="Search translations in English and Bangla">
+        <CommandDialog className="max-w-3xl min-h-[300px]" open={open} onOpenChange={setOpen} title="Search Ayahs" description="Search translations in English and Bangla">
             <Command shouldFilter={false}>
                 <CommandInput
                     placeholder="Type to search ayahs..."

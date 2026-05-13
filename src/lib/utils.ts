@@ -19,10 +19,8 @@ export async function withTiming<T>(label: string, fn: () => T | Promise<T>): Pr
   const duration = (end - start).toFixed(2);
 
   console.log(
-    `%c${label}: ${duration}ms`,
-    "color: cyan; font-weight: bold;"
+    `\x1b[36m${label}:\x1b[0m \x1b[33m${duration}ms\x1b[0m`
   );
-
   return result;
 }
 

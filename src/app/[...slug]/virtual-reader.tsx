@@ -4,6 +4,7 @@ import { AyahDataDto } from '@/lib/api/model';
 import { ayahToKeyMap, ayahToRefMap, useVirtualStore } from '@/features/play-audio/virtual-store';
 import { VirtualItem, Virtualizer, useWindowVirtualizer } from '@tanstack/react-virtual';
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 
 const HEADER_SCROLL_PADDING = 64;
 
@@ -11,12 +12,14 @@ type RowProps = {
     ayah: AyahDataDto | undefined;
     virtualItem: VirtualItem;
     virtualizer: Virtualizer<Window, Element>;
+    highlightQuery?: string;
 };
 
 const VirtualAyahRow = memo(function VirtualAyahRow({
     ayah,
     virtualItem,
     virtualizer,
+    highlightQuery,
 }: RowProps) {
     const setMeasuredElement = useCallback((el: HTMLLIElement | null) => {
         if (ayah) {
@@ -45,6 +48,7 @@ const VirtualAyahRow = memo(function VirtualAyahRow({
                     words={ayah.words}
                     translations={ayah.translations}
                     verseNumber={ayah.ayahNumber}
+                    highlightQuery={highlightQuery}
                 />
             ) : (
                 <AyahCardSkeleton />
@@ -62,6 +66,7 @@ export function Reader({ allAyahs }: { allAyahs: AyahDataDto[] }) {
         ayahToKeyMap.clear();
         allAyahs.forEach((ayah, index) => {
             ayahToKeyMap.set(ayah.id, index);
+            ayahToKeyMap.set(`s${ayah.surahNumber}a${ayah.ayahNumber}`, index);
         });
         return () => {
             ayahToRefMap.clear();
@@ -95,6 +100,25 @@ export function Reader({ allAyahs }: { allAyahs: AyahDataDto[] }) {
         setVirtualizer(virtualizer);
     }, [setVirtualizer, virtualizer]);
 
+    const searchParams = useSearchParams();
+
+    const scrollTo = searchParams.get("scrollTo");
+    const highlightQuery = searchParams.get("q") ?? undefined;
+
+    useEffect(() => {
+        if (!scrollTo || allAyahs.length === 0) return;
+        const [surahNumber, ayahNumber] = scrollTo.split(":").map(Number);
+        if (!Number.isFinite(surahNumber) || !Number.isFinite(ayahNumber)) return;
+
+        const ayahId = `s${surahNumber}a${ayahNumber}`;
+        const index = ayahToKeyMap.get(ayahId);
+        if (index !== undefined) {
+            requestAnimationFrame(() => {
+                virtualizer.scrollToIndex(index, { align: "center", behavior: "smooth" });
+            });
+        }
+    }, [allAyahs.length, scrollTo, virtualizer]);
+
     return (
         <>
             {/* The scrollable element for  list */}
@@ -113,6 +137,7 @@ export function Reader({ allAyahs }: { allAyahs: AyahDataDto[] }) {
                                 ayah={ayah}
                                 virtualItem={virtualItem}
                                 virtualizer={virtualizer}
+                                highlightQuery={highlightQuery}
                             />
                         )
                     })}

@@ -1,4 +1,3 @@
-import { redirect } from "next/navigation";
 import { Reader } from "./virtual-reader";
 import { SurahHeader } from "@/components/surah-header";
 import { getAyahs } from "@/api/get-ayahs";
@@ -10,14 +9,17 @@ import { toast } from "sonner";
 
 
 // TODO: Refactor caching strategy to be component-scoped instead of route-level
-export default async function Page({ params }: { params: Promise<{ slug: string[] }> }) {
+export default async function Page({
+    params,
+}: {
+    params: Promise<{ slug: string[] }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
     "use cache: remote";
     cacheLife("max");
 
     const { slug } = await params;
     const [type, value] = slug;
-
-    if (Number(slug[0])) redirect(`/surah/${slug[0]}`);
 
     validateRange(type, value);
 
