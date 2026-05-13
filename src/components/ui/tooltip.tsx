@@ -50,7 +50,7 @@ function TooltipContent({
         {...props}
       >
         {children}
-        {viewArrow && <TooltipPrimitive.Arrow className={cn("z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground", tooltipClassName)} />}
+        {viewArrow && <TooltipPrimitive.Arrow className={cn("z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-primary fill-primary", tooltipClassName)} />}
         {/* <TooltipPrimitive.Arrow className={cn("z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground", tooltipClassName)} /> */}
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>

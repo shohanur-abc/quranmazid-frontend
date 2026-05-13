@@ -183,7 +183,7 @@
     @apply;
   } */
   html {
-    @apply font-sans bg-background text-foreground;
+    @apply font-sans bg-background text-foreground overflow-x-hidden;
     /* scrollbar-gutter: stable; */
 
   }
