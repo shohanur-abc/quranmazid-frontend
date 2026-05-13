@@ -5,8 +5,6 @@ import { Provider } from "./provider";
 import localFont from 'next/font/local'
 import { cn } from "@/lib/utils";
 import { getBaseUrl, isPreviewDeployment, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
-import { SiteHeader } from "@/components/layout/site-header";
-import { Suspense } from "react";
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 

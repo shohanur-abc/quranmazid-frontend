@@ -8,8 +8,6 @@ import { SurahHeader } from '@/components/surah-header';
 // export const dynamicParams = false;
 
 
-export { generateMetadata } from './metadata';
-export { generateStaticParams } from './ssg';
 
 export default async function DynamicRoute({ params }: { params: Promise<{ slug: string[] }> }) {
     const { slug } = await params;

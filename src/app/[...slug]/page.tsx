@@ -1,12 +1,12 @@
 import { Reader } from "./virtual-reader";
 import { SurahHeader } from "@/components/surah-header";
 import { getAyahs } from "@/api/get-ayahs";
-import { resolveSlug } from "@/api/resolve-slug";
 import { cacheLife } from "next/cache";
 import { validateRange, withTiming } from "@/lib/utils";
 import NotFound from "@/app/not-found";
 import { toast } from "sonner";
 import { Suspense } from "react";
+import { getResolvedSlug } from "./slug-metadata";
 
 
 // TODO: Refactor caching strategy to be component-scoped instead of route-level
@@ -24,7 +24,7 @@ export default async function Page({
 
     validateRange(type, value);
 
-    const resolved = await withTiming(`resolveSlug(${slug.join('/')})`, () => resolveSlug(slug));
+    const resolved = await withTiming(`resolveSlug(${slug.join('/')})`, () => getResolvedSlug(slug));
     if (!resolved) {
         return toast.error("Invalid route or data not found") || <NotFound />;
     }

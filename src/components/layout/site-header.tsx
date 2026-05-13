@@ -42,7 +42,7 @@ export function SiteHeader(props: React.HTMLAttributes<HTMLElement>) {
                         <p className="w-max text-[10px] tracking-tight hidden @3xl:block">Read, Study, and Learn The Quran</p>
                     </Link>
                 </div>
-                <div className="flex items-center gap-6">
+                <div className="flex items-center gap-4 @3xl:gap-6">
                     <Button variant="ghost" size="icon" onClick={() => setSearchOpen(true)} className="rounded-full bg-primary/10 hover:bg-primary/20">
                         <Search className="h-4 w-4 text-primary" />
                         <span className="sr-only">Search</span>
